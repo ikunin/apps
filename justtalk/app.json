@@ -29,7 +29,7 @@
     "surface-2": "#343436",
     "violet": "#7FD8D8"
   },
-  "slogan": "Talk to text & meeting minutes",
+  "slogan": "Meeting minutes without a bot",
   "store": "",
   "stores": [
     [
@@ -42,7 +42,7 @@
     ],
     [
       "ios",
-      ""
+      "https://apps.apple.com/app/id6818666296"
     ]
   ]
 }
