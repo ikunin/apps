@@ -1,0 +1,34 @@
+{
+  "accent": "#e8c66a",
+  "icon": "img/icon-512.png",
+  "icon_size": 512,
+  "name": "Grand Soirée",
+  "operator": {
+    "city": "Berlin",
+    "country": "Deutschland",
+    "email": "support.kunin@gmail.com",
+    "name": "Igor Kunin",
+    "phone": "+49 30 56007689",
+    "postcode": "10587",
+    "street": "Fraunhoferstr. 23A",
+    "vat": "DE465106803"
+  },
+  "palette": {
+    "accent": "#e8c66a",
+    "accent-ink": "#1b1208",
+    "bg": "#120d08",
+    "bg-2": "#1c140c",
+    "cyan": "#0e724c",
+    "dim": "#a69a7c",
+    "ink": "#f3ead0",
+    "ink-2": "#c9bfa0",
+    "line": "#5a2f18",
+    "line-soft": "#3a1d10",
+    "pink": "#e07a6a",
+    "surface": "#063b28",
+    "surface-2": "#0a5a3c",
+    "violet": "#ffd86b"
+  },
+  "slogan": "Blackjack, Roulette & Slots",
+  "store": ""
+}
