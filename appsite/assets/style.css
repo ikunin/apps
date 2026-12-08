@@ -463,6 +463,32 @@ section > p, section > ul, section > ol, section > dl { max-width: var(--measure
 ul, ol { padding-left: 1.15rem; }
 li { margin: 0.35rem 0; }
 
+/* --- gallery: every game or screen, a shot with its name and one line ------ */
+
+.gallery {
+  display: grid;
+  gap: 1.5rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  margin-top: 2rem;
+}
+
+.gallery figure { margin: 0; }
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) * 0.75);
+  border: 1px solid var(--line);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.gallery .zoom:hover img,
+.gallery .zoom:focus-visible img { transform: translateY(-3px); border-color: var(--accent); }
+
+.gallery h3 { margin: 0.75rem 0 0.2rem; font-size: 1rem; }
+.gallery p { margin: 0; color: var(--dim); font-size: 0.9rem; line-height: 1.45; }
+
 /* --- cards --------------------------------------------------------------- */
 
 .cards {

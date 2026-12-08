@@ -20,7 +20,7 @@ from appsite import (Chrome, Page, Site, assets, badge, impressum, languages,
                      portfolio)
 # Not `check`: this file's own assertion helper owns that name.
 from appsite import check as site_check
-from appsite.blocks import cards, film, hero, landing, section, shots, showcase
+from appsite.blocks import cards, film, gallery, hero, landing, section, shots, showcase
 from appsite.legal import (bullets, heading, mail, mail_href, muted, note, p,
                            render)
 
@@ -828,6 +828,16 @@ check("the stylesheet draws it", ".film video" in pathlib.Path(assets.STYLESHEET
 SHOTS = shots([("img/a.jpg", 'The "a" screen', 440, 956, "eager"),
                ("img/sub/b.jpg", "B", 440, 956, "lazy")])
 SHOWCASE = showcase(image=("img/w.jpg", "W", 480, 360), heading="H", paragraphs=["<p>x</p>"])
+GALLERY = gallery([("img/g/roulette.jpg", "The roulette table", 300, 652, "European Roulette", "One zero & 37 pockets."),
+                   ("img/g/slots.jpg", "The slot cabinet", 300, 652, "Lucky Five", "Five reels.")])
+check("a gallery tile is a screenshot that opens full size, its name and one line under it",
+      '<div class="gallery">' in GALLERY
+      and '<button class="zoom" type="button" popovertarget="zoom-img-g-roulette-jpg">' in GALLERY
+      and '<div popover id="zoom-img-g-roulette-jpg" class="zoom-view"' in GALLERY
+      and "<h3>European Roulette</h3>" in GALLERY and "<p>One zero &amp; 37 pockets.</p>" in GALLERY
+      and GALLERY.index("Lucky Five") > GALLERY.index("European Roulette"))
+check("every gallery shot loads lazily: a long grid must not hold up the page",
+      'alt="The roulette table" width="300" height="652" loading="lazy"' in GALLERY)
 check("each screenshot is a button that opens its own enlarged view",
       '<button class="zoom" type="button" popovertarget="zoom-img-a-jpg">' in SHOTS
       and '<div popover id="zoom-img-a-jpg" class="zoom-view"' in SHOTS

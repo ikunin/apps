@@ -129,6 +129,24 @@ def cards(entries):
     return f'  <div class="cards">\n{inner}  </div>\n'
 
 
+def gallery(tiles):
+    """Every game, program or screen an app offers, as a grid: each tile a
+    screenshot that opens full size (`zoomable`), its name, and one line.
+    Each: (src, alt, w, h, title, line); title and line are plain text.
+
+    For the whole catalogue rather than the hero's three: the hero sells, the
+    gallery lists. Every shot loads lazily — the grid sits below the fold.
+    """
+    out, views = [], []
+    for src, alt, w, h, title, line in tiles:
+        thumb, view = zoomable(src, alt, w, h, "lazy")
+        out.append(f"    <figure>{thumb}\n"
+                   f"      <h3>{html.escape(title)}</h3>\n"
+                   f"      <p>{html.escape(line)}</p></figure>\n")
+        views.append(view)
+    return f'  <div class="gallery">\n{"".join(out)}  </div>\n' + "".join(views)
+
+
 def showcase(*, image, heading, paragraphs):
     """A screenshot beside prose. `image` is (src, alt, w, h); it opens full
     size (`zoomable`)."""

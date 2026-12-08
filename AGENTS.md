@@ -149,7 +149,7 @@ Store Connect's — and `python3 refresh_badges.py` fetches the artwork.
 
 ### Screenshots open full size
 
-Every image `blocks.shots()` and `blocks.showcase()` draw is a button that
+Every image `blocks.shots()`, `blocks.showcase()` and `blocks.gallery()` draw is a button that
 opens it over the page, captioned with its alt text (`blocks.zoomable`). It is
 the browser's `popover` and CSS only — **never add a script for it**. Every
 app's privacy policy says its pages embed no scripts, in eleven languages; a
