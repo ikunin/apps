@@ -1,0 +1,23 @@
+{
+  "accent": "#ffb02e",
+  "icon": "img/icon-512.png",
+  "icon_size": 512,
+  "name": "Skipling – Block Parkour",
+  "operator": {
+    "city": "Berlin",
+    "country": "Deutschland",
+    "email": "support.kunin@gmail.com",
+    "name": "Igor Kunin",
+    "phone": "+49 30 56007689",
+    "postcode": "10587",
+    "street": "Fraunhoferstr. 23A",
+    "vat": "DE465106803"
+  },
+  "palette": {
+    "accent": "#ffb02e",
+    "accent-ink": "#1d1b2e",
+    "violet": "#5fb4ff"
+  },
+  "slogan": "3D Obby Jump Game for Kids",
+  "store": ""
+}
