@@ -465,14 +465,26 @@ li { margin: 0.35rem 0; }
 
 /* --- gallery: every game or screen, a shot with its name and one line ------ */
 
+/* Two across on a phone, three, then six; a short last row sits centred
+   rather than ending in an empty slot. A grouped catalogue heads each grid. */
 .gallery {
-  display: grid;
-  gap: 1.5rem 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  --gap: 1rem;
+  --across: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem var(--gap);
   margin-top: 2rem;
 }
 
-.gallery figure { margin: 0; }
+@media (min-width: 34rem) { .gallery { --across: 3; } }
+@media (min-width: 46rem) { .gallery { --across: 6; } }
+
+.gallery figure { margin: 0; flex: 0 0 calc((100% - (var(--across) - 1) * var(--gap)) / var(--across)); }
+
+.gallery-head { margin: 2.5rem 0 0; font-size: 1.05rem; }
+.gallery-lead { margin: 0.35rem 0 0; color: var(--dim); font-size: 0.96rem; }
+.gallery-head + .gallery, .gallery-lead + .gallery { margin-top: 1rem; }
 
 .gallery img {
   display: block;

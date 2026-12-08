@@ -129,10 +129,12 @@ def cards(entries):
     return f'  <div class="cards">\n{inner}  </div>\n'
 
 
-def gallery(tiles):
+def gallery(tiles, *, heading=None, lead=None):
     """Every game, program or screen an app offers, as a grid: each tile a
     screenshot that opens full size (`zoomable`), its name, and one line.
-    Each: (src, alt, w, h, title, line); title and line are plain text.
+    Each: (src, alt, w, h, title, line); title and line are plain text. A
+    catalogue in groups gives each grid its group's `heading` (plain text) and
+    a `lead` line under it (markup).
 
     For the whole catalogue rather than the hero's three: the hero sells, the
     gallery lists. Every shot loads lazily — the grid sits below the fold.
@@ -144,7 +146,10 @@ def gallery(tiles):
                    f"      <h3>{html.escape(title)}</h3>\n"
                    f"      <p>{html.escape(line)}</p></figure>\n")
         views.append(view)
-    return f'  <div class="gallery">\n{"".join(out)}  </div>\n' + "".join(views)
+    head = f'  <h3 class="gallery-head">{html.escape(heading)}</h3>\n' if heading else ""
+    if lead:
+        head += f'  <p class="gallery-lead">{lead}</p>\n'
+    return head + f'  <div class="gallery">\n{"".join(out)}  </div>\n' + "".join(views)
 
 
 def showcase(*, image, heading, paragraphs):

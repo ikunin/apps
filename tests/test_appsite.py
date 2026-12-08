@@ -828,14 +828,20 @@ check("the stylesheet draws it", ".film video" in pathlib.Path(assets.STYLESHEET
 SHOTS = shots([("img/a.jpg", 'The "a" screen', 440, 956, "eager"),
                ("img/sub/b.jpg", "B", 440, 956, "lazy")])
 SHOWCASE = showcase(image=("img/w.jpg", "W", 480, 360), heading="H", paragraphs=["<p>x</p>"])
-GALLERY = gallery([("img/g/roulette.jpg", "The roulette table", 300, 652, "European Roulette", "One zero & 37 pockets."),
-                   ("img/g/slots.jpg", "The slot cabinet", 300, 652, "Lucky Five", "Five reels.")])
+GALLERY_TILES = [("img/g/roulette.jpg", "The roulette table", 300, 652, "European Roulette", "One zero & 37 pockets."),
+                 ("img/g/slots.jpg", "The slot cabinet", 300, 652, "Lucky Five", "Five reels.")]
+GALLERY = gallery(GALLERY_TILES)
 check("a gallery tile is a screenshot that opens full size, its name and one line under it",
       '<div class="gallery">' in GALLERY
       and '<button class="zoom" type="button" popovertarget="zoom-img-g-roulette-jpg">' in GALLERY
       and '<div popover id="zoom-img-g-roulette-jpg" class="zoom-view"' in GALLERY
       and "<h3>European Roulette</h3>" in GALLERY and "<p>One zero &amp; 37 pockets.</p>" in GALLERY
       and GALLERY.index("Lucky Five") > GALLERY.index("European Roulette"))
+GROUPED = gallery(GALLERY_TILES[:1], heading="Tables & wheels", lead="The <em>classics</em>.")
+check("a grouped gallery heads its grid with the group's name and lead line",
+      GROUPED.startswith('  <h3 class="gallery-head">Tables &amp; wheels</h3>\n'
+                         '  <p class="gallery-lead">The <em>classics</em>.</p>\n  <div class="gallery">'))
+check("an ungrouped gallery has no heading", "gallery-head" not in GALLERY and "gallery-lead" not in GALLERY)
 check("every gallery shot loads lazily: a long grid must not hold up the page",
       'alt="The roulette table" width="300" height="652" loading="lazy"' in GALLERY)
 check("each screenshot is a button that opens its own enlarged view",
