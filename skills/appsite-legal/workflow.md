@@ -154,6 +154,10 @@ approved — every later wording change would be made eleven times.
 
 ## 6. Eleven languages — after approval
 
+**Translate with the `translate` skill** (lingo, `~/Projects/lingo`) when the app has `l10n/lingo.yml`: give the legal
+surface `register: formal` there; the style guides are `~/Projects/lingo/styleguides/<lang>.md`, and the
+register table below is their default for legal text. The steps below are what that pass must hold to.
+
 - Write the ten from the approved English, one JSON per language in the
   scratchpad, then merge, keeping each language's existing `title`/`h`.
 - **Formal address** (unless the human chose otherwise): Russian «вы»,

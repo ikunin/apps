@@ -118,7 +118,8 @@ missing key fails silently as the other app's sentence.
 ## 5. The landing page
 
 `appstore/make_site_translations.py` holds `T` (eleven languages of section copy)
-and `page()` (the blocks). The template ships **English only**, so the first
+and `page()` (the blocks). The ten translations of `T` go through the `translate` skill (lingo's python-dict
+surface in the app's `l10n/lingo.yml`), not a free-hand pass. The template ships **English only**, so the first
 `make site` stops with `no landing copy for: de, fr, …` — that is the
 instruction, not a fault. The hero's headline and lead are read from the
 listing; leave that alone. Replace the sections with this app's, and the
@@ -150,7 +151,10 @@ PY
 ## 7. Translate the App Store listing
 
 The site's headline and lead come from here, so the other ten locales are not
-optional. Per locale: `subtitle keywords promotional_text release_notes
+optional. **Translate with the `translate` skill** (lingo, `~/Projects/lingo`): terms before text, one batch per
+language, merged through `lingo translate merge`, which refuses a batch that breaks a term, a specifier or a
+limit. The fields ASO owns (name, subtitle, keywords, promotional text) come from the market brief below, per
+storefront; `translate` brings them in, it never invents keywords. Per locale: `subtitle keywords promotional_text release_notes
 description name marketing_url support_url privacy_url`.
 
 **Ask the market first** (the `appstore-aso` skill): before writing a name,
