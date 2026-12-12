@@ -482,7 +482,8 @@ MAIL_SITE = Site(
     out="site",
     impressum={"app": "Harbor Rush", "name": "N", "street": "S", "postcode": "1",
                "city": "C", "country": "D", "phone": "+49 30 1",
-               "email": "a@b.example"},
+               "email": "a@b.example", "authority": "Aufsicht",
+               "authority_url": "https://dpa.example"},
 )
 check("the subject names the app, so a reply can be sorted",
       mail_href(MAIL_SITE) == "mailto:a@b.example?subject=Harbor%20Rush")
@@ -548,6 +549,41 @@ check("a policy page does not carry it",
       'id="security"' not in legal.page(MAIL_SITE, "en", "privacy.html", title="T",
                                         description="D", headline="H",
                                         blocks=[p("x")]))
+
+# GDPR Art. 13 for the host's logs: every privacy page ends with "This
+# website" in the kit's words, the controller and authority from the Impressum.
+from appsite import warranty, website  # noqa: E402
+for table, keys in ((website.TEXT, ("h", "p_static", "p_logs", "p_rights", "github")),
+                    (warranty.TEXT, ("h", "p_rights", "p_liability"))):
+    check(f"{table['en']['h']!r} is written in every language the kit speaks",
+          set(table) == set(languages.LANGUAGES)
+          and all(all(t.get(k) for k in keys) for t in table.values()))
+check("and every language keeps the placeholders",
+      all("{github}" in t["p_logs"] and "{controller}" in t["p_rights"]
+          and "{authority}" in t["p_rights"] for t in website.TEXT.values()))
+privacy_page = legal.page(MAIL_SITE, "en", "privacy.html", title="T",
+                          description="D", headline="H", blocks=[p("x")])
+check("every privacy page ends with it, at #website",
+      'id="website"' in privacy_page and "Art. 6(1)(f) GDPR" in privacy_page
+      and legal.GITHUB_PRIVACY in privacy_page)
+check("naming the controller from the Impressum, with the app's mail",
+      "N, S, 1 C, D, " in privacy_page
+      and mail_href(MAIL_SITE, "Privacy") in privacy_page)
+check("and the authority, linked",
+      '<a href="https://dpa.example">Aufsicht</a>' in privacy_page)
+check("a support page does not carry it",
+      'id="website"' not in support_page)
+try:
+    legal.page(Site(chrome=MAIL_SITE.chrome, out="site",
+                    impressum=dict(MAIL_SITE.impressum, authority="")),
+               "en", "privacy.html", title="T", description="D", headline="H",
+               blocks=[])
+    check("a privacy page without an authority is refused", False)
+except SystemExit as e:
+    check("a privacy page without an authority is refused", "authority" in str(e))
+check("the warranty clause keeps the statutory rights and the unlimited cases",
+      any("statutory rights" in b[1] for b in legal.warranty("en"))
+      and any("gross negligence" in b[1] for b in legal.warranty("en")))
 
 # The template is what a new app copies, and a placeholder address that still
 # resolves as a link is the one kind of TODO nothing catches later.

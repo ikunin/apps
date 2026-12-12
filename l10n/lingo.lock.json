@@ -51,6 +51,106 @@
     "ru": "6c54f96b2631ac15",
     "uk": "6c54f96b2631ac15"
    }
+  },
+  "warranty": {
+   "h": {
+    "de": "da2a34c7d9836071",
+    "el": "da2a34c7d9836071",
+    "es": "da2a34c7d9836071",
+    "fr": "da2a34c7d9836071",
+    "it": "da2a34c7d9836071",
+    "ja": "da2a34c7d9836071",
+    "ko": "da2a34c7d9836071",
+    "pt-BR": "da2a34c7d9836071",
+    "ru": "da2a34c7d9836071",
+    "uk": "da2a34c7d9836071"
+   },
+   "p_liability": {
+    "de": "19c363b7b483d566",
+    "el": "19c363b7b483d566",
+    "es": "19c363b7b483d566",
+    "fr": "19c363b7b483d566",
+    "it": "19c363b7b483d566",
+    "ja": "19c363b7b483d566",
+    "ko": "19c363b7b483d566",
+    "pt-BR": "19c363b7b483d566",
+    "ru": "19c363b7b483d566",
+    "uk": "19c363b7b483d566"
+   },
+   "p_rights": {
+    "de": "67c0b0cbca0b15ca",
+    "el": "67c0b0cbca0b15ca",
+    "es": "67c0b0cbca0b15ca",
+    "fr": "67c0b0cbca0b15ca",
+    "it": "67c0b0cbca0b15ca",
+    "ja": "67c0b0cbca0b15ca",
+    "ko": "67c0b0cbca0b15ca",
+    "pt-BR": "67c0b0cbca0b15ca",
+    "ru": "67c0b0cbca0b15ca",
+    "uk": "67c0b0cbca0b15ca"
+   }
+  },
+  "website": {
+   "github": {
+    "de": "ce262224ceb939cd",
+    "el": "ce262224ceb939cd",
+    "es": "ce262224ceb939cd",
+    "fr": "ce262224ceb939cd",
+    "it": "ce262224ceb939cd",
+    "ja": "ce262224ceb939cd",
+    "ko": "ce262224ceb939cd",
+    "pt-BR": "ce262224ceb939cd",
+    "ru": "ce262224ceb939cd",
+    "uk": "ce262224ceb939cd"
+   },
+   "h": {
+    "de": "60b896e5173a5e7d",
+    "el": "60b896e5173a5e7d",
+    "es": "60b896e5173a5e7d",
+    "fr": "60b896e5173a5e7d",
+    "it": "60b896e5173a5e7d",
+    "ja": "60b896e5173a5e7d",
+    "ko": "60b896e5173a5e7d",
+    "pt-BR": "60b896e5173a5e7d",
+    "ru": "60b896e5173a5e7d",
+    "uk": "60b896e5173a5e7d"
+   },
+   "p_logs": {
+    "de": "92bd703e7198cb83",
+    "el": "92bd703e7198cb83",
+    "es": "92bd703e7198cb83",
+    "fr": "92bd703e7198cb83",
+    "it": "92bd703e7198cb83",
+    "ja": "92bd703e7198cb83",
+    "ko": "92bd703e7198cb83",
+    "pt-BR": "92bd703e7198cb83",
+    "ru": "92bd703e7198cb83",
+    "uk": "92bd703e7198cb83"
+   },
+   "p_rights": {
+    "de": "9a1e279b60b6efa4",
+    "el": "9a1e279b60b6efa4",
+    "es": "9a1e279b60b6efa4",
+    "fr": "9a1e279b60b6efa4",
+    "it": "9a1e279b60b6efa4",
+    "ja": "9a1e279b60b6efa4",
+    "ko": "9a1e279b60b6efa4",
+    "pt-BR": "9a1e279b60b6efa4",
+    "ru": "9a1e279b60b6efa4",
+    "uk": "9a1e279b60b6efa4"
+   },
+   "p_static": {
+    "de": "78b0842579bad2f9",
+    "el": "78b0842579bad2f9",
+    "es": "78b0842579bad2f9",
+    "fr": "78b0842579bad2f9",
+    "it": "78b0842579bad2f9",
+    "ja": "78b0842579bad2f9",
+    "ko": "78b0842579bad2f9",
+    "pt-BR": "78b0842579bad2f9",
+    "ru": "78b0842579bad2f9",
+    "uk": "78b0842579bad2f9"
+   }
   }
  },
  "version": 1

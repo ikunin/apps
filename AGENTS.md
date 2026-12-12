@@ -49,8 +49,9 @@ change for one app must not change for the others.
 | The publish step (`publish.py`) | — |
 | The index of the apps (`portfolio.py`, `portfolio_config.py`) | Its card (`site/app.json`) |
 
-The kit's own words (the security notice in `security.py`, the Impressum's title
-and note in `impressum.py`) are checked by lingo like an app's: `l10n/lingo.yml`,
+The kit's own words (the security notice in `security.py`, "This website" in
+`website.py`, the warranty clause in `warranty.py`, the Impressum's title and
+note in `impressum.py`) are checked by lingo like an app's: `l10n/lingo.yml`,
 the pinned copy in `vendor/lingo` (moved by the lingo-bump skill, never edited
 here). Change them through `lingo translate merge`, and run
 `vendor/lingo/bin/lingo check` before publishing. The navigation labels in
@@ -208,3 +209,21 @@ app, so its eleven languages live once in `appsite/security.py` and
 `https://ikunin.github.io/.well-known/security.txt` (RFC 9116) names the same
 address and the index's `#security` as its Policy; it lives at the host root,
 in the `ikunin/ikunin.github.io` repository, not here.
+
+### This website, and warranty and liability
+
+Every `privacy.html` ends with "This website" (`#website`): what GitHub Pages
+receives on a visit, the legal basis (Art. 6(1)(f) GDPR), the transfer to the
+US, who is responsible and the reader's rights with the supervisory authority
+(GDPR Art. 13). Kit-spoken like the security notice: `appsite/website.py`,
+appended by `legal.page`. The controller comes from the Impressum block, the
+authority from its `authority`/`authority_url`; a site without them does not
+build. **An app's privacy text never has a website section of its own.**
+
+`legal.warranty(language)` is the warranty and liability clause in the EU-safe
+form (`appsite/warranty.py`): statutory rights unaffected, unlimited liability
+for intent, gross negligence and life/body/health, slight negligence only for
+essential obligations. It is *not* imposed: an app whose terms name its own
+risks keeps its own clause; the template renders this one. A bare "as is / no
+warranty" is void for EU consumers — never write one. Both texts were approved
+by the owner on 12 Dec 2026.

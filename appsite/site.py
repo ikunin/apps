@@ -35,6 +35,8 @@ class Site:
     #: § 5 DDG provider identification: name, street, postcode, city, country,
     #: phone, email, app — and optionally vat and subject. One operator, one
     #: address; see appsite/impressum.py for why this is shared and not owned.
+    #: `authority` and `authority_url` name the data-protection supervisory
+    #: authority; every privacy page needs them (`legal.website`).
     impressum: dict = field(default_factory=dict)
     #: Language codes this site is built in, in switcher order. The default is
     #: every language the kit knows.

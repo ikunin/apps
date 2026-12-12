@@ -14,6 +14,8 @@ import html
 from urllib.parse import quote
 
 from . import security as _security
+from . import warranty as _warranty
+from . import website as _website
 from .languages import LANGUAGES, ORIGINAL_LINK_LABEL
 
 #: Links every app's terms and privacy pages need, so nobody retypes them.
@@ -173,6 +175,45 @@ def security(site, language):
     return part(text["h"], [p(body)], anchor=_security.ANCHOR)
 
 
+def _text(table, language):
+    """A kit-spoken table's entry, escaped. Placeholders survive escaping."""
+    return {k: html.escape(v, quote=False) for k, v in table[language].items()}
+
+
+def website(site, language):
+    """"This website": the host's logs, who is responsible, the reader's rights
+    (GDPR Art. 13), in the kit's words (`website.py`). The controller and the
+    supervisory authority come from the Impressum block, so no app types them."""
+    it = site.impressum
+    missing = [k for k in ("name", "street", "postcode", "city", "country",
+                           "email", "authority", "authority_url")
+               if not it.get(k)]
+    if missing:
+        raise SystemExit("impressum block lacks " + ", ".join(missing)
+                         + " (the privacy page names the controller and the "
+                         "supervisory authority from it)")
+    t = _text(_website.TEXT, language)
+    esc = lambda v: html.escape(v, quote=False)
+    controller = ", ".join([esc(it["name"]), esc(it["street"]),
+                            f'{esc(it["postcode"])} {esc(it["city"])}',
+                            esc(it["country"]), mail(site, "Privacy")])
+    return part(_website.TEXT[language]["h"], [
+        p(t["p_static"]),
+        p(t["p_logs"].format(github=link(GITHUB_PRIVACY, t["github"]))),
+        p(t["p_rights"].format(controller=controller,
+                               authority=link(it["authority_url"],
+                                              esc(it["authority"])))),
+    ], anchor=_website.ANCHOR)
+
+
+def warranty(language):
+    """Warranty and liability in the EU-safe form (`warranty.py`), for terms
+    with nothing of their own to add. A heading and two paragraphs."""
+    t = _text(_warranty.TEXT, language)
+    return [heading(_warranty.TEXT[language]["h"]), p(t["p_rights"]),
+            p(t["p_liability"])]
+
+
 def page(site, language, name, *, title, description, headline, blocks,
          say_which_version_governs=True):
     """One legal page, in one language.
@@ -182,10 +223,13 @@ def page(site, language, name, *, title, description, headline, blocks,
 
     Every support page ends with where to report a vulnerability (CRA Art. 14).
     It is added here, not in each app's make_site_legal.py, so no app can
-    leave it off and no app carries a copy of its words.
+    leave it off and no app carries a copy of its words. Every privacy page
+    ends with "This website" (GDPR Art. 13 for the host's logs), the same way.
     """
     if name == "support.html":
         blocks = list(blocks) + [security(site, language)]
+    if name == "privacy.html":
+        blocks = list(blocks) + [website(site, language)]
     if say_which_version_governs:
         blocks = list(blocks) + governing(language, name)
     body = render(blocks)

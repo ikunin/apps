@@ -9,5 +9,9 @@ surfaces:
   security:  {adapter: python-dict, path: appsite/security.py, var: TEXT, files: {pt-BR: pt}, register: informal}
   # the Impressum's title and its note for a reader who does not read German (de has none: it reads the page)
   impressum: {adapter: python-dict, path: appsite/impressum.py, var: TEXT, files: {pt-BR: pt}, register: informal}
+  # "This website" under every privacy page: the host's logs, the controller, the reader's rights (GDPR Art. 13)
+  website:   {adapter: python-dict, path: appsite/website.py, var: TEXT, files: {pt-BR: pt}, register: formal}
+  # the warranty and liability clause a simple app's terms render (legal.warranty)
+  warranty:  {adapter: python-dict, path: appsite/warranty.py, var: TEXT, files: {pt-BR: pt}, register: formal}
 absent:
   de: ["impressum:1"]   # the German reader is already reading the page: no note

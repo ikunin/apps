@@ -21,8 +21,9 @@ from site_text_support import SUPPORT
 from site_text_terms import TERMS
 
 from appsite import LANGUAGES
-from appsite.legal import (APPLE_EULA, APPLE_REFUNDS, GITHUB_PRIVACY, bullets,
-                           faq, heading, link, mail, muted, note, p, page)
+from appsite.legal import (APPLE_EULA, APPLE_REFUNDS, bullets,
+                           faq, heading, link, mail, muted, note, p, page,
+                           warranty)
 
 #: This app's own name, read from the config rather than written here.
 #:
@@ -79,9 +80,6 @@ def privacy(language):
         p(html.escape(s["p_children"])),
         heading(s["h_api"]),
         p(s["p_api"]),
-        heading(s["h_site"]),
-        p(s["p_site"].format(github=link(GITHUB_PRIVACY,
-                                         html.escape(s["github"])))),
         heading(s["h_changes"]),
         p(html.escape(s["p_changes"])),
         heading(s["h_contact"]),
@@ -107,8 +105,7 @@ def terms(language):
         heading(s["h_notdo"]),
         p(s["p_notdo"].format(privacy=link("privacy.html",
                                            html.escape(s["privacy"])))),
-        heading(s["h_warranty"]),
-        p(html.escape(s["p_warranty"])),
+        *warranty(language),
         heading(s["h_changes"]),
         p(html.escape(s["p_changes"])),
         heading(s["h_contact"]),
