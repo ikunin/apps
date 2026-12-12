@@ -46,10 +46,10 @@
   <h2>Politique de confidentialité</h2>
   <p class="muted">Dernière mise à jour le 23&nbsp;octobre&nbsp;2026. S’applique à l’app iOS VideoSqueezer et à ce site.</p>
 
-  <div class="note"><p><strong>VideoSqueezer ne collecte rien.</strong> Il n’y a aucun SDK d’analyse, aucun rapporteur de plantage, aucune publicité, aucun pistage et aucun compte. L’app ne fait aucune requête réseau de son propre chef — le seul serveur auquel elle parle est l’App&nbsp;Store d’Apple, et uniquement lors de l’achat ou de la restauration de la version complète. <strong>Aucune vidéo n’est jamais envoyée.</strong> Chaque image est lue, encodée et écrite sur votre propre appareil.</p></div>
+  <div class="note"><p><strong>VideoSqueezer ne collecte rien.</strong> Il n’y a aucun SDK d’analyse, aucun outil de rapport de plantage, aucune publicité, aucun pistage et aucun compte. L’app ne fait aucune requête réseau de son propre chef — le seul serveur auquel elle parle est l’App&nbsp;Store d’Apple, et uniquement lors de l’achat ou de la restauration de la version complète. <strong>Aucune vidéo n’est jamais envoyée.</strong> Chaque image est lue, encodée et écrite sur votre propre appareil.</p></div>
 
   <h3>Ce qui reste sur votre appareil</h3>
-  <p>Tout. Précisément :</p>
+  <p>Tout. Précisément :</p>
   <ul>
     <li>Les vidéos que vous importez et les résultats compressés</li>
     <li>Votre historique de conversions et le total cumulé d’espace libéré</li>
@@ -59,27 +59,27 @@
   <p>Rien de tout cela n’est envoyé où que ce soit. Supprimer l’app supprime tout, y compris les originaux encore conservés pour vous — remettez-les en place d’abord si vous y tenez.</p>
 
   <h3>Votre photothèque</h3>
-  <p>L’app demande l’accès à la photothèque pour deux raisons : trouver les vidéos qui méritent d’être compressées, et y réécrire les résultats. Le balayage se fait entièrement sur l’appareil — rien de ce que contient votre photothèque n’est envoyé nulle part, et balayer ne modifie rien. <strong>Avec l’accès complet</strong>, l’app peut lire un original sur place et, si vous le demandez, le supprimer après une conversion réussie ; iOS vous demande de confirmer, et l’original part dans Supprimés&nbsp;récemment, où il reste 30&nbsp;jours et où vous seul pouvez le restaurer. <strong>Avec un accès limité</strong>, l’app ne voit que les vidéos que vous choisissez, les copie à l’importation, et ne peut pas supprimer les originaux. Vous pouvez modifier ou révoquer l’accès à tout moment dans les Réglages, et l’app continue de fonctionner avec moins.</p>
+  <p>L’app demande l’accès à la photothèque pour deux raisons : trouver les vidéos qui méritent d’être compressées, et y réécrire les résultats. L’analyse se fait entièrement sur l’appareil — rien de ce que contient votre photothèque n’est envoyé nulle part, et elle ne modifie rien. <strong>Avec l’accès complet</strong>, l’app peut lire un original sur place et, si vous le demandez, le supprimer après une conversion réussie ; iOS vous demande de confirmer, et l’original part dans Supprimés&nbsp;récemment, où il reste 30&nbsp;jours et où vous seul pouvez le restaurer. <strong>Avec un accès limité</strong>, l’app ne voit que les vidéos que vous choisissez, les copie à l’importation, et ne peut pas supprimer les originaux. Vous pouvez modifier ou révoquer l’accès à tout moment dans les Réglages, et l’app continue de fonctionner avec moins.</p>
   <p>Le verrouillage optionnel de l’app utilise Face&nbsp;ID via iOS. L’app apprend seulement si la vérification a réussi. Elle ne voit jamais vos données faciales, qui ne quittent jamais la Secure&nbsp;Enclave de votre appareil.</p>
 
   <h3>Achats</h3>
   <p>La version complète s’achète via Apple, qui gère entièrement la transaction. Nous ne voyons jamais vos informations de paiement, votre compte Apple ni votre nom. L’app demande à Apple ce que vous possédez et conserve la réponse sur l’appareil, pour que votre achat continue de fonctionner hors ligne.</p>
-  <p>L’achat est compatible avec le partage familial. Si quelqu’un de votre groupe familial le partage avec vous, Apple indique à l’app que vous y avez droit — et rien sur l’identité de cette personne.</p>
+  <p>L’achat est compatible avec le Partage familial. Si quelqu’un de votre groupe familial le partage avec vous, Apple indique à l’app que vous y avez droit — et rien sur l’identité de cette personne.</p>
 
   <h3>Enfants</h3>
-  <p>VideoSqueezer est un utilitaire et non une app conçue pour les enfants, et elle ne collecte aucune information personnelle de qui que ce soit, à tout âge. Il n’y a pas de messagerie, pas de contenu d’utilisateur partagé, pas de fonction sociale, pas de navigateur web et pas de publicité.</p>
+  <p>VideoSqueezer est un utilitaire et non une app conçue pour les enfants, et il ne collecte aucune information personnelle, auprès de personne, quel que soit son âge. Il n’y a pas de messagerie, pas de contenu d’utilisateur partagé, pas de fonction sociale, pas de navigateur web et pas de publicité.</p>
 
   <h3>API à motif obligatoire</h3>
-  <p>Apple exige de déclarer certaines API et l’usage qui en est fait. VideoSqueezer en déclare trois : <code>UserDefaults</code>, motif <code>CA92.1</code>, pour conserver vos propres réglages sur votre propre appareil ; <code>Horodatage de fichier</code>, motif <code>C617.1</code>, pour supprimer les fichiers temporaires dont l’app n’a plus besoin ; et <code>Espace disque</code>, motif <code>E174.1</code>, pour refuser une tâche qui ne tiendrait pas. La déclaration est livrée avec l’app sous le nom <code>PrivacyInfo.xcprivacy</code>, et sa liste de données collectées est vide.</p>
+  <p>Apple exige de déclarer certaines API et l’usage qui en est fait. VideoSqueezer en déclare trois : <code>UserDefaults</code>, motif <code>CA92.1</code>, pour conserver vos propres réglages sur votre propre appareil ; <code>Horodatage de fichier</code>, motif <code>C617.1</code>, pour supprimer les fichiers temporaires dont l’app n’a plus besoin ; et <code>Espace disque</code>, motif <code>E174.1</code>, pour refuser une tâche qui ne tiendrait pas. La déclaration est livrée avec l’app sous le nom <code>PrivacyInfo.xcprivacy</code>, et sa liste de données collectées est vide.</p>
 
   <h3>Ce site</h3>
-  <p>Ces pages sont des fichiers statiques servis par GitHub&nbsp;Pages. Elles ne posent aucun cookie, n’intègrent aucun script, ne chargent aucune police ni image d’ailleurs, et n’exécutent aucune analyse. GitHub peut journaliser les requêtes vers ses serveurs dans le cadre de l’exploitation du service ; voir <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">la déclaration de confidentialité de GitHub</a>.</p>
+  <p>Ces pages sont des fichiers statiques servis par GitHub&nbsp;Pages. Elles ne posent aucun cookie, n’intègrent aucun script, ne chargent aucune police ni image d’ailleurs, et n’exécutent aucune analyse. GitHub peut journaliser les requêtes vers ses serveurs dans le cadre de l’exploitation du service ; voir <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">la déclaration de confidentialité de GitHub</a>.</p>
 
   <h3>Modifications</h3>
   <p>Si cette politique change, la date en haut change avec elle. Une modification réduisant votre confidentialité arriverait avec une nouvelle version de l’app et serait décrite dans ses notes de version.</p>
 
   <h3>Contact</h3>
-  <p>Des questions sur cette politique, ou sur ce que l’app fait de quoi que ce soit : <a href="support.html">écrivez-nous</a>.</p>
+  <p>Des questions sur cette politique, ou sur ce que l’app fait de quoi que ce soit : <a href="support.html">écrivez-nous</a>.</p>
   <p class="muted">Ceci est une traduction. En cas de divergence, la version anglaise fait foi : <a href="../privacy.html">English</a>.</p>
 </section>
 
