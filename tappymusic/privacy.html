@@ -45,7 +45,7 @@
 
 <section>
   <h2>Privacy Policy</h2>
-  <p class="muted">Last updated 2&nbsp;August&nbsp;2026. Applies to the TappyMusic iOS app and this website.</p>
+  <p class="muted">Last updated 12&nbsp;December&nbsp;2026. Applies to the TappyMusic iOS app and this website.</p>
 
   <div class="note"><p><strong>TappyMusic collects nothing.</strong> There is no analytics SDK, no crash reporter, no advertising, no tracking, and no account. The app makes no network request of its own — the only server it ever talks to is Apple's App&nbsp;Store, and only when you buy or restore something.</p></div>
 
@@ -59,15 +59,18 @@
   </ul>
   <p>None of it is uploaded anywhere. Deleting the app deletes all of it, which is why the app offers a backup you control.</p>
 
+  <h3>Recordings</h3>
+  <p>After a song, the app can make a short video of it. The app draws that video itself, from its own picture and sound: it never uses the camera or the microphone, so the video shows the notes on the screen, not your child. The video is written to the app’s temporary storage on the device. Saving it to Photos or sending it to someone sits behind the parental gate. Saving asks only for permission to add to your photo library, never to see it; sending opens Apple’s share sheet, and you choose where the video goes. The app uploads it nowhere, and deletes its own copy once it is saved, or the next time the app starts if it is more than an hour old.</p>
+
   <h3>Purchases</h3>
   <p>Melody packs, importing, cliparts and TappyMusic&nbsp;Pro are one-time purchases handled entirely by Apple. We never see your payment details, your Apple Account, or your name. The app asks Apple what you own and stores the answer on the device so that what you bought keeps working offline.</p>
   <p>Purchases are Family Shareable. If a member of your family group shares a purchase with you, Apple tells the app that you are entitled to it — and nothing about who that person is.</p>
 
   <h3>Children</h3>
-  <p>The app is designed for children and is rated 4+. It collects no personal information from anyone, of any age. There is no chat, no user-generated content that is shared, no social feature, no web browser and no advertising. Cliparts a child builds from emoji stay on that device.</p>
+  <p>The app is designed for children and is rated 4+. It collects no personal information from anyone, of any age. There is no chat, no social feature, no web browser and no advertising. Cliparts a child builds from emoji stay on that device, and a recording leaves it only when a grown-up passes the parental gate and sends it.</p>
 
   <h3>Required-reason APIs</h3>
-  <p>Apple requires apps to declare certain APIs and why they are used. TappyMusic declares exactly one: <code>UserDefaults</code>, under reason <code>CA92.1</code> — storing your own settings on your own device. The declaration ships in the app as <code>PrivacyInfo.xcprivacy</code>, and its collected-data list is empty.</p>
+  <p>Apple requires apps to declare certain APIs and why they are used. TappyMusic declares two: <code>UserDefaults</code>, under reason <code>CA92.1</code> — storing your own settings on your own device; and file timestamps, under reason <code>C617.1</code> — reading when a recording in the app’s own storage was made, so that copies older than an hour are deleted. The declaration ships in the app as <code>PrivacyInfo.xcprivacy</code>, and its collected-data list is empty.</p>
 
   <h3>This website</h3>
   <p>These pages are static files served by GitHub&nbsp;Pages. They set no cookies, embed no scripts, load no fonts or images from anywhere else, and run no analytics. GitHub may log requests to its servers as part of operating the service; see <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub&#x27;s privacy statement</a>.</p>
