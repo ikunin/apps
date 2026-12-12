@@ -463,6 +463,44 @@ section > p, section > ul, section > ol, section > dl { max-width: var(--measure
 ul, ol { padding-left: 1.15rem; }
 li { margin: 0.35rem 0; }
 
+/* --- gallery: every game or screen, a shot with its name and one line ------ */
+
+/* Two across on a phone, three, then six; a short last row sits centred
+   rather than ending in an empty slot. A grouped catalogue heads each grid. */
+.gallery {
+  --gap: 1rem;
+  --across: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem var(--gap);
+  margin-top: 2rem;
+}
+
+@media (min-width: 34rem) { .gallery { --across: 3; } }
+@media (min-width: 46rem) { .gallery { --across: 6; } }
+
+.gallery figure { margin: 0; flex: 0 0 calc((100% - (var(--across) - 1) * var(--gap)) / var(--across)); }
+
+.gallery-head { margin: 2.5rem 0 0; font-size: 1.05rem; }
+.gallery-lead { margin: 0.35rem 0 0; color: var(--dim); font-size: 0.96rem; }
+.gallery-head + .gallery, .gallery-lead + .gallery { margin-top: 1rem; }
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) * 0.75);
+  border: 1px solid var(--line);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.gallery .zoom:hover img,
+.gallery .zoom:focus-visible img { transform: translateY(-3px); border-color: var(--accent); }
+
+.gallery h3 { margin: 0.75rem 0 0.2rem; font-size: 1rem; }
+.gallery p { margin: 0; color: var(--dim); font-size: 0.9rem; line-height: 1.45; }
+
 /* --- cards --------------------------------------------------------------- */
 
 .cards {
