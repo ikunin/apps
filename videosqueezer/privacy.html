@@ -44,9 +44,9 @@
 
 <section>
   <h2>Privacy Policy</h2>
-  <p class="muted">Last updated 23&nbsp;October&nbsp;2026. Applies to the VideoSqueezer iOS app and this website.</p>
+  <p class="muted">Last updated 12&nbsp;December&nbsp;2026. Applies to the VideoSqueezer app on iPhone, iPad and Apple silicon Macs, and to this website.</p>
 
-  <div class="note"><p><strong>VideoSqueezer collects nothing.</strong> There is no analytics SDK, no crash reporter, no advertising, no tracking and no account. The app makes no network request of its own — the only server it ever talks to is Apple's App&nbsp;Store, and only when you buy or restore the full version. <strong>No video is ever uploaded.</strong> Every frame is read, encoded and written on your own device.</p></div>
+  <div class="note"><p><strong>VideoSqueezer collects nothing.</strong> There is no analytics SDK, no crash reporter, no advertising, no tracking and no account. The app makes no network request of its own. The only server it talks to is Apple's App&nbsp;Store, through iOS: each time the app starts, it asks what you own and what the full version costs, and again when you buy or restore. That exchange carries nothing about your videos. <strong>No video is ever uploaded.</strong> Every frame is read, encoded and written on your own device.</p></div>
 
   <h3>What stays on your device</h3>
   <p>Everything. Specifically:</p>
@@ -60,7 +60,7 @@
 
   <h3>Your photo library</h3>
   <p>The app asks for photo-library access for two reasons: to find videos worth compressing, and to write results back. The scan happens entirely on the device — nothing about what is in your library is sent anywhere, and nothing is changed by scanning. <strong>With full access</strong>, the app can read an original in place and, if you ask it to, remove it after a successful conversion; iOS asks you to confirm, and the original goes to Recently&nbsp;Deleted, where it stays for 30 days and only you can restore it. <strong>With limited access</strong>, the app sees only the videos you pick, copies them on import, and cannot remove the originals at all. You can change or revoke access at any time in Settings, and the app keeps working with less.</p>
-  <p>The optional app lock uses Face&nbsp;ID through iOS. The app is told only whether the check passed. It never sees your face data, which never leaves the Secure&nbsp;Enclave on your device.</p>
+  <p>The optional app lock uses the device's own owner check: Face&nbsp;ID or Touch&nbsp;ID where the device has them, otherwise its passcode — on a Mac, Touch&nbsp;ID or your Mac's password. The app is told only whether the check passed. It never sees your face, your fingerprint or your passcode, and biometric data never leaves the Secure&nbsp;Enclave on your device.</p>
 
   <h3>Purchases</h3>
   <p>The full version is bought through Apple, which handles the transaction entirely. We never see your payment details, your Apple&nbsp;Account or your name. The app asks Apple what you own and stores the answer on the device, so what you bought keeps working offline.</p>
