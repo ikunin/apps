@@ -49,6 +49,13 @@ change for one app must not change for the others.
 | The publish step (`publish.py`) | — |
 | The index of the apps (`portfolio.py`, `portfolio_config.py`) | Its card (`site/app.json`) |
 
+The kit's own words (the security notice in `security.py`, the Impressum's title
+and note in `impressum.py`) are checked by lingo like an app's: `l10n/lingo.yml`,
+the pinned copy in `vendor/lingo` (moved by the lingo-bump skill, never edited
+here). Change them through `lingo translate merge`, and run
+`vendor/lingo/bin/lingo check` before publishing. The navigation labels in
+`languages.py` are not a dict literal, so lingo does not read them yet.
+
 ## Where each app keeps its words
 
 Two paths, the same in every repository: the kit is the submodule at

@@ -1,0 +1,23 @@
+{
+ "LIMITS": {
+  "name": 30,
+  "subtitle": 30,
+  "keywords": 100,
+  "promotional_text": 170,
+  "description": 4000,
+  "release_notes": 4000,
+  "review_notes": 4000,
+  "reply": 4000,
+  "purchase_description": 55,
+  "tv_privacy_text": 4000,
+  "letter": 2000
+ },
+ "LISTING_FIELDS": [
+  "name",
+  "subtitle",
+  "keywords",
+  "promotional_text",
+  "description",
+  "release_notes"
+ ]
+}

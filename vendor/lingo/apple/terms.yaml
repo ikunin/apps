@@ -1,0 +1,381 @@
+# Apple's own UI names, as iOS shows them. Layer between core and packages.
+# Checked 11 Dec 2026 (l10n-review) against two Apple sources per language: the localized support.apple.com article
+# and the iOS string itself (applelocalization.com, iOS 27). `verified` = both agree; where Apple writes it two ways
+# (fr Ask to Buy, uk Ask to Buy, fr Restore Purchases) the owner picked one (12 Dec 2026).
+terms:
+  # Apple product and service names Apple itself never translates (verbatim in all eleven languages in SpeedyCards,
+  # HarborRush and Skipling, 11 Dec 2026).
+  - {id: apple-app-store, source: App Store, kind: proper-name, definition: Apple's store; never translated.}
+  - {id: apple-game-center, source: Game Center, kind: proper-name, definition: Apple's game service; never translated.}
+  - {id: apple-watch, source: Apple Watch, kind: proper-name, definition: Apple's watch; never translated.}
+  - {id: apple-iphone, source: iPhone, kind: proper-name, definition: Apple's phone; never translated.}
+  - {id: apple-ipad, source: iPad, kind: proper-name, definition: Apple's tablet; never translated.}
+  - {id: apple-tv, source: Apple TV, kind: proper-name, definition: Apple's TV box; never translated.}
+  - {id: apple-icloud, source: iCloud, kind: proper-name, definition: Apple's cloud service; never translated.}
+  - id: apple-family-sharing
+    source: Family Sharing
+    kind: apple
+    languages:
+      de:
+        text: Familienfreigabe
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/de-de/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=de
+      fr:
+        text: Partage familial
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/fr-fr/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=fr
+      es:
+        text: En familia
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "iOS writes 'En familia'; the support article title capitalises 'En Familia'"
+        evidence:
+        - url: https://support.apple.com/es-es/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=es
+      it:
+        text: In famiglia
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/it-it/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=it
+      pt-BR:
+        text: Compartilhamento Familiar
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/pt-br/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=pt_BR
+      ru:
+        text: Семейный доступ
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/ru-ru/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=ru
+      uk:
+        text: Сімейний доступ
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/uk-ua/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=uk
+      el:
+        text: Οικογενειακή κοινή χρήση
+        forms: {gen: Οικογενειακής κοινής χρήσης}
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/el-gr/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=el
+      ja:
+        text: ファミリー共有
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/ja-jp/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=ja
+      ko:
+        text: 가족 공유
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/ko-kr/108380
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_FAMILY_SHARING_STATUS&l=ko
+  - id: apple-ask-to-buy
+    source: Ask to Buy
+    kind: apple
+    languages:
+      de:
+        text: Kaufanfrage
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/de-de/105055
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=de
+      fr: {text: Demande d’autorisation d’achat, status: approved, visible: true, by: owner, on: "2026-12-12", evidence: [{url: "https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=fr"}, {url: "https://support.apple.com/fr-fr/105055"}], note: "owner chose this of Apple's two wordings (12 Dec 2026)"}
+      es:
+        text: Solicitar la compra
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/es-es/105055
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=es
+      it:
+        text: Chiedi di acquistare
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/it-it/105055
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=it
+      pt-BR:
+        text: Pedir para Comprar
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/pt-br/105055
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=pt_BR
+      ru:
+        text: Попросить купить
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/ru-ru/105055
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=ru
+      uk: {text: Попросити купити, status: approved, visible: true, by: owner, on: "2026-12-12", evidence: [{url: "https://support.apple.com/uk-ua/105055"}, {url: "https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=uk"}], note: "owner chose this of Apple's two wordings (12 Dec 2026)"}
+      el:
+        text: Ερώτηση για αγορά
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/el-gr/105055
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=el
+      ja:
+        text: 承認と購入のリクエスト
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/ja-jp/105055
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=ja
+      ko:
+        text: 구입 요청
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/ko-kr/105055
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=ASK_TO_BUY&l=ko
+  - id: apple-account
+    source: Apple Account
+    kind: apple
+    definition: Renamed from "Apple ID" in 2024.
+    languages:
+      de:
+        text: Apple Account
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        evidence:
+        - url: https://support.apple.com/de-de/apple-account
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=HANDOFF_APPLE_ACCOUNT_SIGN_IN_TITLE&l=de
+      fr:
+        text: compte Apple
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/fr-fr/apple-account
+        - url: https://apple.com/legal/internet-services/itunes/fr/terms.html
+      es:
+        text: Cuenta de Apple
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/es-es/apple-account
+        - url: https://apple.com/legal/internet-services/itunes/es/terms.html
+      it:
+        text: Apple Account
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/it-it/apple-account
+        - url: https://apple.com/legal/internet-services/itunes/it/terms.html
+        rejected:
+        - Account Apple
+      pt-BR:
+        text: Conta Apple
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/pt-br/apple-account
+        - url: https://apple.com/legal/internet-services/itunes/br/terms.html
+      ru:
+        text: Аккаунт Apple
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/ru-ru/apple-account
+        - url: https://apple.com/legal/internet-services/itunes/ru/terms.html
+        forms:
+          gen: Аккаунта Apple
+          dat: Аккаунту Apple
+          ins: Аккаунтом Apple
+          prep: Аккаунте Apple
+      uk:
+        text: обліковий запис Apple
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/uk-ua/apple-account
+        - url: https://apple.com/legal/internet-services/itunes/ua/terms.html
+        forms:
+          gen: облікового запису Apple
+          dat: обліковому запису Apple
+          ins: обліковим записом Apple
+          loc: обліковому записі Apple
+      el:
+        text: Λογαριασμός Apple
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/el-gr/apple-account
+        - url: https://apple.com/legal/internet-services/itunes/gr/terms.html
+        forms:
+          acc: Λογαριασμό Apple
+          gen: Λογαριασμού Apple
+      ja:
+        text: Apple Account
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot (round 3)
+        evidence:
+        - url: https://support.apple.com/ja-jp/apple-account
+        - url: https://apple.com/jp/legal/internet-services/itunes/jp/terms.html
+      ko:
+        text: Apple 계정
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/ko-kr/apple-account
+        - url: https://apple.com/legal/internet-services/itunes/kr/terms.html
+  - id: apple-share-with-app-developers
+    source: Share With App Developers
+    kind: apple
+    definition: The iOS privacy setting (Settings › Privacy & Security › Analytics & Improvements) that sends crash data to app developers.
+    languages:
+      es: {text: Compartir con desarrolladores, status: proposed, note: "iOS 27 PrivacySettingsUI es.lproj ProblemReporting.strings SHARE_WITH_DEVELOPERS (read in the simulator runtime by the GrandSoiree session, 12 Dec 2026); not «… de apps». One source: a second (support.apple.com/es-es) makes it verified", evidence: [{note: "iOS 27 simulator runtime, PrivacySettingsUI es.lproj ProblemReporting.strings, key SHARE_WITH_DEVELOPERS"}]}
+  - id: apple-restore-purchases
+    source: Restore Purchases
+    kind: apple
+    definition: Not an iOS system label; the usual StoreKit button wording in each language.
+    languages:
+      de:
+        text: Käufe wiederherstellen
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "Apple's StoreKit button is 'Restore Missing Purchases'; same verb and noun"
+        evidence:
+        - url: https://support.apple.com/de-de/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=de
+      fr: {text: Restaurer les achats, status: approved, visible: true, by: owner, on: "2026-12-12", evidence: [{url: "https://support.apple.com/fr-fr/108096"}, {url: "https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=fr"}], note: "owner chose this of Apple's two wordings (12 Dec 2026)"}
+      es:
+        text: Restaurar compras
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "Apple's StoreKit button is 'Restore Missing Purchases'; same verb and noun"
+        evidence:
+        - url: https://support.apple.com/es-es/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=es
+      it:
+        text: Ripristina acquisti
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "Apple's StoreKit button is 'Restore Missing Purchases'; same verb and noun"
+        evidence:
+        - url: https://support.apple.com/it-it/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=it
+      pt-BR:
+        text: Restaurar compras
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "Apple's StoreKit button title-cases it ('Restaurar Compras Ausentes')"
+        evidence:
+        - url: https://support.apple.com/pt-br/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=pt_BR
+      ru:
+        text: Восстановить покупки
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "Apple's StoreKit button is 'Restore Missing Purchases'; same verb and noun"
+        evidence:
+        - url: https://support.apple.com/ru-ru/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=ru
+      uk:
+        text: Відновити покупки
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "Apple's StoreKit button is 'Restore Missing Purchases'; same verb and noun"
+        evidence:
+        - url: https://support.apple.com/uk-ua/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=uk
+      el:
+        text: Επαναφορά αγορών
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "Apple's StoreKit button is 'Restore Missing Purchases'; same verb and noun"
+        evidence:
+        - url: https://support.apple.com/el-gr/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=el
+      ja:
+        text: 購入を復元
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "Apple's StoreKit button is 'Restore Missing Purchases'; same verb and noun"
+        evidence:
+        - url: https://support.apple.com/ja-jp/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=ja
+      ko:
+        text: 구입 항목 복원
+        status: verified
+        by: l10n-review
+        'on': '2026-12-11'
+        note: "support.apple.com/ko-kr/108096 heading writes exactly '구입 항목 복원'; StoreKit '유실된 구입 항목 복원'"
+        evidence:
+        - url: https://support.apple.com/ko-kr/108096
+        - url: https://applelocalization.com/api/ios/search/advanced?c=key&o=equal&q=RESTORE_PURCHASES_LABEL&l=ko

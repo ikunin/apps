@@ -8,7 +8,8 @@ Three things not to guess at, before you touch anything:
 - **Never copy a privacy or terms sentence from one app to another.** The apps
   differ in what they collect, and a copied claim is a false statement.
   AGENTS.md has the table, with the source of every cell in it.
-- **Run both checkers before publishing** — `check_text.py` and `make site`.
+- **Run the checkers before publishing** — `check_text.py`, `vendor/lingo/bin/lingo check` (the kit's
+  own words) and `make site`.
   Between them they have caught four published bugs.
 - **A change here is a change to every published site.** The kit's own suite is
   `python3 tests/test_appsite.py`, and the gate it cannot check for you is that

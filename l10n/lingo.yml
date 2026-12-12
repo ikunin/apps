@@ -1,0 +1,13 @@
+# The appsite kit's own text, the part every app's site shares (paths relative to this repository).
+# Prose an app owns lives in that app's lingo.yml; this is only the kit's chrome around it.
+source: en
+languages: [de, el, es, fr, it, ja, ko, pt-BR, ru, uk]
+no_terms: []
+lock: l10n/lingo.lock.json
+surfaces:
+  # the security notice under every support page: talks to the reader
+  security:  {adapter: python-dict, path: appsite/security.py, var: TEXT, files: {pt-BR: pt}, register: informal}
+  # the Impressum's title and its note for a reader who does not read German (de has none: it reads the page)
+  impressum: {adapter: python-dict, path: appsite/impressum.py, var: TEXT, files: {pt-BR: pt}, register: informal}
+absent:
+  de: ["impressum:1"]   # the German reader is already reading the page: no note

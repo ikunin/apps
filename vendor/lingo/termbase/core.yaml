@@ -1,0 +1,945 @@
+# lingo core layer: terms shared by every app of the family. Lowest layer; packages and projects override per language.
+# Status `proposed` = a suggestion nobody has checked yet. Only owner decisions are `approved` (by + evidence).
+terms:
+  # --- The family's app names: proper names, never translated; another app's name on a page is an error. ---
+  - {id: app-tappymusic, source: TappyMusic, kind: proper-name, scope: family, definition: App of the family.}
+  - {id: app-harbor-rush, source: Harbor Rush, kind: proper-name, scope: family, definition: App of the family.}
+  - {id: app-speedycards, source: SpeedyCards, kind: proper-name, scope: family, definition: App of the family.}
+  - {id: app-videosqueezer, source: VideoSqueezer, kind: proper-name, scope: family, definition: App of the family.}
+  - {id: app-morsehero, source: MorseHero, kind: proper-name, scope: family, definition: App of the family.}
+  - {id: app-justtalk, source: JustTalk, kind: proper-name, scope: family, definition: App of the family.}
+  - {id: app-grand-arcade, source: Grand Arcade, kind: proper-name, scope: family, definition: App of the family.}
+  - {id: app-grand-soiree, source: Grand Soirée, kind: proper-name, scope: family, definition: App of the family.}
+  - {id: app-skipling, source: Skipling, kind: proper-name, scope: family, definition: App of the family.}
+
+  # --- Shared game vocabulary (descriptive: translated). ---
+  - id: play-coins
+    source: play coins
+    aliases: [coins]
+    kind: domain
+    definition: Free in-game currency to start a game; never sold, topped up for nothing.
+    languages:
+      de: {text: Spielmünzen, status: proposed}
+      fr:
+        text: jetons
+        status: approved
+        visible: true
+        gender: m
+        rejected:
+        - pièces
+        evidence:
+        - url: https://fr.wikipedia.org/wiki/Jeu_d'arcade
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://latetedanslesnuages.com/fr/faq/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+        forms:
+          sg: jeton
+      es:
+        text: fichas
+        status: approved
+        visible: true
+        gender: f
+        rejected:
+        - monedas
+        evidence:
+        - url: http://recreativossaetabis.com/salon.php
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://es.wikipedia.org/wiki/Juego_de_redención
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+        forms:
+          sg: ficha
+      it:
+        text: gettoni
+        status: approved
+        visible: true
+        evidence:
+        - url: https://it.wikipedia.org/wiki/Claw_crane
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://www.videovipitalia.it/redemption/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      pt-BR:
+        text: moedas
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: 'Owner decision: the app''s word kept; no native source found (GrandArcade pilot, round 3)'
+        evidence:
+        - note: 'Owner decision: the app''s word kept; no native source found (GrandArcade pilot, round 3)'
+        gender: f
+        forms:
+          sg: moeda
+      ru:
+        text: жетоны
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://ru.wikipedia.org/wiki/Жетон
+        - url: https://rc-limpopo.by/fun/
+        gender: m
+        forms:
+          one: жетон
+          few: жетона
+          many: жетонов
+        rejected:
+        - монеты
+      uk:
+        text: жетони
+        status: approved
+        visible: true
+        gender: m
+        forms:
+          one: жетон
+          many: жетонів
+        rejected:
+        - монети
+        evidence:
+        - url: https://igroland.com.ua/uk/kyiv-teremki/atraktsioni/zhetonni-igri/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://grandgame.com.ua/pryzovi-kvytky-tikety/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      el:
+        text: κέρματα
+        forms: {gen_pl: κερμάτων}
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://adamsgames.gr
+        - url: https://inflatabletoysservices.gr
+      ja:
+        text: コイン
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot (round 3)
+        evidence:
+        - url: https://ja.wikipedia.org/wiki/メダルゲーム
+        - url: https://4travel.jp/os_shisetsu_tips/10160388
+      ko:
+        text: 코인
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://ko.wikipedia.org/wiki/아케이드_게임
+        - url: https://gamemeca.com/view.php?gid=1650397
+  - id: tickets
+    source: tickets
+    kind: domain
+    definition: What a skill game pays out; spent on virtual prizes. No cash value.
+    languages:
+      de:
+        text: Tickets
+        status: approved
+        visible: true
+        evidence:
+        - url: https://hallofgame.fun/challenge/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://feverup.com/m/645894
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      fr:
+        text: tickets
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://mundokids.fr/jeux-darcade
+        - url: https://fr.wikipedia.org/wiki/Jeu_de_rachat
+        gender: m
+      es:
+        text: tickets
+        status: approved
+        visible: true
+        evidence:
+        - url: https://mgaindustrial.es/arcade
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://ilusiona.com/actividades/maquinas-arcade/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      it:
+        text: ticket
+        status: approved
+        visible: true
+        gender: m
+        rejected:
+        - biglietti
+        evidence:
+        - url: https://www.pinpalace.it/sala-giochi-e-redemption-games/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://www.videovipitalia.it/redemption/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      pt-BR:
+        text: tickets
+        status: approved
+        visible: true
+        evidence:
+        - url: https://saopauloparacriancas.com.br/10-atracoes-ferias-com-as-criancas-no-playcenter-family/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://comerciosaopaulo.com.br/?p=11996
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      ru:
+        text: билетики
+        status: approved
+        visible: true
+        gender: m
+        forms:
+          one: билетик
+          few: билетика
+          many: билетиков
+        rejected:
+        - билеты
+        evidence:
+        - url: https://funkytown.ru/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://igralife.ru/entertainment1
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      uk:
+        text: тікети
+        status: approved
+        visible: true
+        gender: m
+        forms:
+          one: тікет
+          few: тікети
+          many: тікетів
+        rejected:
+        - квитки
+        evidence:
+        - url: https://promin.lutsk.ua/uk/venues/dk-smuhastyy-nosorih
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://grandgame.com.ua/pryzovi-kvytky-tikety/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      el:
+        text: εισιτήρια
+        forms: {gen_pl: εισιτηρίων}
+        status: approved
+        visible: true
+        evidence:
+        - url: https://bowlingilion.gr/video-games/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://cocolak.gr/νεα/ticket
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      ja:
+        text: チケット
+        status: approved
+        visible: true
+        evidence:
+        - url: https://ja.wikipedia.org/wiki/Pop'n_music
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://4travel.jp/os_shisetsu_tips/10160388
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      ko:
+        text: 티켓
+        status: approved
+        visible: true
+        evidence:
+        - url: https://www.gamemeca.com/view.php?gid=1748525
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://www.gamemeca.com/view.php?gid=1740556
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+  - id: claw-machine
+    source: claw machine
+    kind: domain
+    definition: Crane game where a claw grabs a prize.
+    languages:
+      de:
+        text: Greifautomat
+        status: approved
+        visible: true
+        evidence:
+        - url: https://de.wikipedia.org/wiki/Greifautomat
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://www.wikidata.org/wiki/Q598812
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      fr:
+        text: machine à pince
+        status: approved
+        visible: true
+        evidence:
+        - url: https://fr.wikipedia.org/wiki/Machine_attrape-peluche
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://fr.wikipedia.org/wiki/Jeu_d'arcade
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+        forms:
+          pl: machines à pince
+      es:
+        text: grúa
+        status: approved
+        visible: true
+        gender: f
+        rejected:
+        - máquina de gancho
+        evidence:
+        - url: https://mgaindustrial.es/arcade
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://sectordeljuego.com/2022/07/28/ticket-trail-la-gra-redemption-sper-ventas-2022/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      it:
+        text: gru
+        status: approved
+        visible: true
+        gender: f
+        rejected:
+        - gru acchiappa-peluche
+        evidence:
+        - url: https://it.wikipedia.org/wiki/Claw_crane
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://www.wikidata.org/wiki/Q598812
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      pt-BR:
+        text: máquina de pelúcia
+        status: approved
+        visible: true
+        gender: f
+        rejected:
+        - máquina de garra
+        evidence:
+        - url: https://sbtnews.sbt.com.br/noticia/brasil/bebe-de-1-ano-vai-parar-dentro-de-maquina-de-pelucias
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://www.campograndenews.com.br/lado-b/diversao/sem-medo-da-zoeira-brenda-vira-mestre-na-maquina-de-ursinho
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+        forms:
+          pl: máquinas de pelúcia
+      ru:
+        text: кран-машина
+        status: approved
+        visible: true
+        gender: f
+        rejected:
+        - автомат с клешнёй
+        - автомат с игрушками
+        evidence:
+        - url: https://ru.wikipedia.org/wiki/Кран_(игровой_автомат)
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://funkytown.ru/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+        forms:
+          gen: кран-машины
+          dat: кран-машине
+          acc: кран-машину
+          ins: кран-машиной
+          gen_pl: кран-машин
+      uk:
+        text: кран-машина
+        status: approved
+        visible: true
+        evidence:
+        - url: https://uk.wikipedia.org/wiki/Кран_(ігровий_автомат)
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://igroland.com.ua/uk/kyiv-teremki/atraktsioni/zhetonni-igri/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+        forms:
+          gen: кран-машини
+          loc: кран-машині
+          acc: кран-машину
+          ins: кран-машиною
+          gen_pl: кран-машин
+      el:
+        text: γερανάκι
+        status: approved
+        visible: true
+        evidence:
+        - url: https://www.adamsgames.gr/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://cocolak.gr/νεα/ticket
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      ja:
+        text: クレーンゲーム
+        status: approved
+        visible: true
+        evidence:
+        - url: https://ja.wikipedia.org/wiki/クレーンゲーム
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://president.jp/articles/-/29150
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      ko:
+        text: 인형뽑기 기계
+        status: approved
+        visible: true
+        forms:
+          short: 인형뽑기
+        evidence:
+        - url: https://ko.wikipedia.org/wiki/인형뽑기
+          note: Owner approved in the GrandArcade lingo pilot after research; 인형뽑기 alone is the common short form
+        - url: https://kr.trip.com/moments/detail/seoul-234-145301144/
+          note: Owner approved in the GrandArcade lingo pilot after research; 인형뽑기 alone is the common short form
+        by: owner
+        'on': '2026-12-11'
+  - id: skill-game
+    source: skill game
+    kind: domain
+    definition: A game decided by the player's skill, not chance (the 4+ rating depends on it).
+    languages:
+      de: {text: Geschicklichkeitsspiel, status: proposed}
+      fr:
+        text: jeu d’adresse
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://fr.wikipedia.org/wiki/Jeu_d%27adresse
+        - url: https://fr.wikipedia.org/wiki/Jeu_de_rachat
+        forms:
+          pl: jeux d’adresse
+      es:
+        text: juego de habilidad
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://xunta.gal/dog/Publicados/2013/20130923/AnuncioG0244-200913-0001_es.html
+        - url: https://noticias.juridicas.com/base_datos/CCAA/va-d200-2009.html
+        forms:
+          pl: juegos de habilidad
+      it:
+        text: gioco di abilità
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://funcityfamily.it/rovigo/sala-videogames-arcade/
+        - url: https://it.wikipedia.org/wiki/Giochi_di_abilità
+        forms:
+          pl: giochi di abilità
+      pt-BR:
+        text: jogo de habilidade
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://blog.playcenter.com.br/playland-osasco-tem-sempre-muita-diversao-para-voce/
+        - url: https://palm-fun.com/pt
+        forms:
+          pl: jogos de habilidade
+      ru:
+        text: игра на ловкость
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://ru.wikipedia.org/wiki/Игра_с_выкупом
+        - url: https://ozon.ru/t/39aWAtQ
+        forms:
+          pl: игры на ловкость
+          gen_pl: игр на ловкость
+          dat: игре на ловкость
+          acc: игру на ловкость
+          pl_dat: играх на ловкость
+      uk:
+        text: гра на спритність
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://igroland.com.ua/uk/kyiv-teremki/
+        - url: https://poki.com/ua
+        forms:
+          pl: ігри на спритність
+          gen_pl: ігор на спритність
+          loc: грі на спритність
+          acc: гру на спритність
+          pl_loc: іграх на спритність
+      el:
+        text: παιχνίδι δεξιότητας
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://delfinakia.gr/product/xylina-mple-kioskia-gia-paidika-party-me-thema-loyna-park/
+        - url: https://1epal-ioann.ioa.sch.gr/joom/pdf/project/ergasies_mathiton2014/video_games.pdf
+        forms:
+          pl: παιχνίδια δεξιοτήτων
+          pl_sg_gen: παιχνίδια δεξιότητας
+      ja:
+        text: スキルゲーム
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: 'Owner decision: the app''s word kept; no native source found (GrandArcade pilot, round 3)'
+        evidence:
+        - note: 'Owner decision: the app''s word kept; no native source found (GrandArcade pilot, round 3)'
+      ko:
+        text: 스킬 게임
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: 'Owner decision: the app''s word kept; no native source found (GrandArcade pilot, round 3)'
+        evidence:
+        - note: 'Owner decision: the app''s word kept; no native source found (GrandArcade pilot, round 3)'
+  - id: prize-counter
+    source: Prize Counter
+    kind: descriptive-name
+    definition: Where tickets are traded for virtual prizes (a shop, not a counter or stand).
+    languages:
+      ru:
+        text: Магазин призов
+        forms: {gen: Магазина призов, dat: Магазину призов, ins: Магазином призов, prep: Магазине призов}
+        gender: m
+        status: approved
+        visible: true
+        rejected: [Призовая стойка]
+        evidence: [{note: "Owner decision in the working session: \"Призовая стойка\" is a calque; a prize shop is a магазин"}]
+        by: owner
+        on: '2026-12-10'
+      uk:
+        text: Магазин призів
+        forms: {gen: Магазину призів, dat: Магазину призів, ins: Магазином призів, loc: Магазині призів}
+        gender: m
+        status: approved
+        visible: true
+        rejected: [Призовий прилавок]
+        evidence: [{note: "Owner decision in the working session: \"Призовий прилавок\" is a calque"}]
+        by: owner
+        on: '2026-12-10'
+      fr:
+        text: Comptoir des cadeaux
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://space-waremme.be/gaming-zone/
+        - url: https://fr.wikipedia.org/wiki/Jeu_de_rachat
+        - url: https://mundokids.fr/jeux-darcade
+        gender: m
+        rejected:
+        - Comptoir des lots
+        - Comptoir des prix
+      es:
+        text: Mostrador de premios
+        status: approved
+        visible: true
+        evidence:
+        - url: https://sectordeljuego.com/2022/07/28/ticket-trail-la-gra-redemption-sper-ventas-2022/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://ilusiona.com/actividades/maquinas-arcade/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      it:
+        text: Banco premi
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: 'Owner decision: the app''s word kept; no native source found (GrandArcade pilot, round 3)'
+        evidence:
+        - note: 'Owner decision: the app''s word kept; no native source found (GrandArcade pilot, round 3)'
+        gender: m
+      pt-BR:
+        text: Balcão de prêmios
+        status: approved
+        visible: true
+        evidence:
+        - url: https://saopauloparacriancas.com.br/10-atracoes-ferias-com-as-criancas-no-playcenter-family/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://comerciosaopaulo.com.br/?p=11996
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      de: {text: Preistheke, status: proposed, note: "verify: a shop word may read better, as in ru/uk"}
+      el:
+        text: Πάγκος δώρων
+        status: approved
+        visible: true
+        gender: m
+        rejected:
+        - Πάγκος επάθλων
+        evidence:
+        - url: https://bowlingilion.gr/video-games/
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://cocolak.gr/νεα/ticket
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+        forms:
+          acc: Πάγκο δώρων
+          gen: Πάγκου δώρων
+      ko:
+        text: 경품 교환소
+        status: approved
+        visible: true
+        rejected:
+        - 경품 카운터
+        evidence:
+        - url: https://www.gamemeca.com/view.php?gid=1740556
+          note: Owner approved in the GrandArcade lingo pilot after research
+        - url: https://www.gamemeca.com/view.php?gid=1748525
+          note: Owner approved in the GrandArcade lingo pilot after research
+        by: owner
+        'on': '2026-12-11'
+      ja:
+        text: 景品カウンター
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot (round 3)
+        evidence:
+        - url: https://4travel.jp/os_shisetsu_tips/10160388
+        - url: https://ja.wikipedia.org/wiki/クレーンゲーム
+  - id: prize-room
+    source: Prize Room
+    kind: descriptive-name
+    definition: The player's shelf of won prizes (kit's ShelfView).
+    languages:
+      de:
+        text: Trophäenkabinett
+        forms: {gen: Trophäenkabinetts}
+        gender: n
+        status: approved
+        visible: true
+        rejected: [Prize Room, Trophäenzimmer]
+        evidence: [{note: Owner decision in the working session (GrandArcade commit 772bcf0)}]
+        by: owner
+        on: '2026-12-10'
+      fr:
+        text: Salle des trophées
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - Salle des prix
+        gender: f
+      es:
+        text: Sala de trofeos
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - Sala de premios
+        gender: f
+      it:
+        text: Sala dei trofei
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - Sala dei premi
+        gender: f
+      pt-BR:
+        text: Sala de troféus
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - Sala de prêmios
+        gender: f
+      ru:
+        text: Витрина призов
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - Комната призов
+        gender: f
+        forms:
+          gen: Витрины призов
+          dat: Витрине призов
+          acc: Витрину призов
+          ins: Витриной призов
+      uk:
+        text: Вітрина призів
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - Кімната призів
+        gender: f
+        forms:
+          gen: Вітрини призів
+          loc: Вітрині призів
+          acc: Вітрину призів
+          ins: Вітриною призів
+      ja:
+        text: 景品コレクション
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - 景品ルーム
+      el:
+        text: Συλλογή δώρων
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - Αίθουσα βραβείων
+        gender: f
+        forms:
+          gen: Συλλογής δώρων
+      ko:
+        text: 경품 진열장
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize shelf
+        evidence:
+        - note: Owner naming decision (trophy/showcase set, like de Trophäenkabinett); no country source names a player's prize
+            shelf
+        rejected:
+        - 경품 전시실
+
+  # --- Commerce and legal (descriptive: translated). ---
+  - id: subscription
+    source: subscription
+    kind: ui
+    languages:
+      de: {text: Abo, status: proposed, note: "Apple UI says Abonnement (verify which register)"}
+      fr: {text: abonnement, status: proposed}
+      es: {text: suscripción, status: proposed}
+      it: {text: abbonamento, status: proposed}
+      pt-BR: {text: assinatura, status: proposed}
+      ru: {text: подписка, status: proposed}
+      uk: {text: підписка, status: proposed}
+      el: {text: συνδρομή, status: proposed}
+      ja: {text: サブスクリプション, status: proposed}
+      ko: {text: 구독, status: proposed}
+  - id: free-trial
+    source: free trial
+    kind: ui
+    languages:
+      de: {text: kostenloser Testzeitraum, status: proposed}
+      fr: {text: essai gratuit, status: proposed}
+      es: {text: prueba gratuita, status: proposed}
+      it: {text: prova gratuita, status: proposed}
+      pt-BR: {text: avaliação gratuita, status: proposed, note: "verify: teste grátis is also common"}
+      ru: {text: бесплатный пробный период, status: proposed}
+      uk: {text: безкоштовний пробний період, status: proposed}
+      el: {text: δωρεάν δοκιμή, status: proposed}
+      ja: {text: 無料トライアル, status: proposed}
+      ko: {text: 무료 체험, status: proposed}
+  - id: terms-of-use
+    source: Terms of Use
+    kind: domain
+    languages:
+      de: {text: Nutzungsbedingungen, status: proposed}
+      fr:
+        text: Conditions d’utilisation
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/fr-fr/148587
+        - url: https://apple.com/legal/internet-services/itunes/fr/terms.html
+      es:
+        text: Condiciones de uso
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/es-es/148587
+        - url: https://apple.com/legal/internet-services/itunes/es/terms.html
+      it:
+        text: Termini di utilizzo
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/it-it/148587
+        - url: https://apple.com/legal/internet-services/itunes/it/terms.html
+      pt-BR:
+        text: Termos de Uso
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/pt-br/148587
+        - url: https://apple.com/legal/internet-services/itunes/br/terms.html
+      ru:
+        text: Условия использования
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/ru-ru/148587
+        - url: https://apple.com/legal/internet-services/itunes/ru/terms.html
+        forms:
+          gen: Условий использования
+          dat: Условиям использования
+          ins: Условиями использования
+          prep: Условиях использования
+      uk:
+        text: Умови використання
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/uk-ua/148587
+        - url: https://apple.com/legal/internet-services/itunes/ua/terms.html
+        forms:
+          gen: Умов використання
+          dat: Умовам використання
+          ins: Умовами використання
+          loc: Умовах використання
+      el:
+        text: Όροι χρήσης
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/el-gr/148587
+        - url: https://apple.com/legal/internet-services/itunes/gr/terms.html
+        forms:
+          gen: Όρων χρήσης
+          acc: Όρους χρήσης
+      ja:
+        text: 利用規約
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot (round 3)
+        evidence:
+        - url: https://apple.com/jp/legal/internet-services/terms/site.html
+        - url: https://support.apple.com/ja-jp/148587
+      ko:
+        text: 이용 약관
+        status: approved
+        visible: true
+        by: owner
+        'on': '2026-12-11'
+        note: Owner approved in the GrandArcade lingo pilot after research (round 2)
+        evidence:
+        - url: https://support.apple.com/ko-kr/148587
+        - url: https://apple.com/legal/internet-services/itunes/kr/terms.html
+  - id: privacy-policy
+    source: Privacy Policy
+    kind: domain
+    languages:
+      de: {text: Datenschutzerklärung, status: proposed}
+      fr: {text: Politique de confidentialité, status: proposed}
+      es: {text: Política de privacidad, status: proposed}
+      it: {text: Informativa sulla privacy, status: proposed}
+      pt-BR: {text: Política de Privacidade, status: proposed}
+      ru: {text: Политика конфиденциальности, status: proposed}
+      uk: {text: Політика конфіденційності, status: proposed}
+      el: {text: Πολιτική απορρήτου, status: proposed}
+      ja: {text: プライバシーポリシー, status: proposed}
+      ko: {text: 개인정보 처리방침, status: proposed}
