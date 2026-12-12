@@ -18,6 +18,7 @@ supplies its own support address and name through `Site.impressum`.
 
 import html
 
+from .languages import LANGUAGES
 from .legal import mail_href
 
 #: § 5 DDG requires each of these. A missing one is worse than no Impressum.
@@ -41,7 +42,7 @@ TEXT = {
 "ja": ("{app} の § 5 DDG に基づく事業者情報。",
  "<strong>日本語で：</strong>このページは、ドイツ法が商用サイトに義務づけている事業者情報（§ 5 DDG）です。このサイトの運営者と連絡先を示しています。法律がドイツのものであるため、本文はドイツ語です。アプリのサポートは{support}をご覧ください。"),
 "ko": ("{app}의 § 5 DDG에 따른 사업자 정보.",
- "<strong>한국어 안내:</strong> 이 페이지는 독일법이 상업용 웹사이트에 요구하는 사업자 정보(§ 5 DDG)입니다. 이 사이트를 누가 운영하며 어떻게 연락하는지를 밝힙니다. 법이 독일법이라 본문은 독일어입니다. 앱 관련 도움말은 {support}를 보세요."),
+ "<strong>한국어 안내:</strong> 이 페이지는 독일법이 상업용 웹사이트에 요구하는 사업자 정보(§ 5 DDG)입니다. 이 사이트를 누가 운영하며 어떻게 연락하는지를 밝힙니다. 법이 독일법이라 본문은 독일어입니다. 앱 관련 도움말은 {support}을 보세요."),
 "el": ("Στοιχεία παρόχου κατά § 5 DDG, για το {app}.",
  "<strong>Στα ελληνικά:</strong> αυτή η σελίδα είναι τα στοιχεία παρόχου που ο γερμανικός νόμος απαιτεί από τους εμπορικούς ιστότοπους (§ 5 DDG). Λέει ποιος λειτουργεί αυτόν τον ιστότοπο και πώς να επικοινωνήσεις. Είναι στα γερμανικά επειδή ο νόμος είναι γερμανικός. Για βοήθεια με την εφαρμογή, δες {support}."),
 "uk": ("Відомості про постачальника згідно з § 5 DDG, для {app}.",
@@ -147,7 +148,7 @@ def page(site, language, *, about=None, note=None):
     if note is None:
         # {support} is this app's own support page. A caller that brings its
         # own note brings its own links with it, and is not formatted again.
-        support = f'<a href="{site.local(language, "support.html")}">Support</a>'
+        support = f'<a href="{site.local(language, "support.html")}">{LANGUAGES[language].nav["support"]}</a>'
         note = standard.format(support=support)
     markup = body(site, language, about=about)
     if note:

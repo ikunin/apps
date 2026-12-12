@@ -25,7 +25,7 @@ TEXT = {
 "fr": {"h": "Signaler une faille de sécurité",
        "p": "Si tu trouves une faille de sécurité dans l’une de mes apps ou sur ces sites, signale-la par e-mail à {mail}, avec « Security » dans l’objet. Tu peux écrire en allemand ou en anglais. Décris ce que tu as trouvé et comment le reproduire, et laisse-moi s’il te plaît le temps de la corriger avant de la rendre publique."},
 "es": {"h": "Informar de una vulnerabilidad de seguridad",
-       "p": "Si encuentras una vulnerabilidad de seguridad en una de mis apps o en estos sitios web, infórmala por correo electrónico a {mail}, con «Security» en el asunto. Puedes escribir en alemán o en inglés. Describe lo que encontraste y cómo reproducirlo, y dame, por favor, la oportunidad de corregirla antes de hacerla pública."},
+       "p": "Si encuentras una vulnerabilidad de seguridad en una de mis apps o en estos sitios web, comunícala por correo electrónico a {mail}, con «Security» en el asunto. Puedes escribir en alemán o en inglés. Describe lo que encontraste y cómo reproducirlo, y dame, por favor, la oportunidad de corregirla antes de hacerla pública."},
 "it": {"h": "Segnalare una vulnerabilità di sicurezza",
        "p": "Se trovi una vulnerabilità di sicurezza in una delle mie app o su questi siti, segnalala via e-mail a {mail}, con «Security» nell’oggetto. Puoi scrivere in tedesco o in inglese. Descrivi cosa hai trovato e come riprodurlo, e per favore dammi modo di correggerla prima di renderla pubblica."},
 "pt": {"h": "Relatar uma vulnerabilidade de segurança",

@@ -29,6 +29,9 @@ TRUE = [
     (SPEEDY, "Free to play. Eleven languages, no account needed."),
     (JUSTTALK, "Free to try. Each of Mac, iPhone and iPad, and Windows is a separate purchase, bought once from its own store."),
     ({"only": ["Mac"]}, "Unlocked with one purchase, on every Mac."),   # one record: nothing to confuse
+    # Reported by JustTalk (12 Dec 2026): 잠금 화면 is the Lock Screen, not unlocking; es "aparte" is "separate".
+    (JUSTTALK, "Mac, Windows, iPhone, iPad 어디서나 같은 앱입니다. iPhone 잠금 화면에서 바로 받아쓰기를 시작하세요."),
+    (JUSTTALK, "Compra única: Mac, iPhone y iPad por un lado, y Windows aparte, en su propia tienda."),
 ]
 
 

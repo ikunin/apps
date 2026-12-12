@@ -48,7 +48,7 @@ DEVICE_PATTERNS = {
 #: Words that mean buying / unlocking, in the eleven languages (stems).
 PURCHASE = re.compile(
     r"purchas|\bbuy|bought|unlock|\bpro\b|kauf|freischalt|erwerb|achat|achet|débloqu|compra|desbloque|acquist|sblocc|"
-    r"購入|買|解除|アンロック|구매|구입|잠금|покупк|купи|купл|разблок|придб|розблок|αγορ|ξεκλειδ", re.I)
+    r"購入|買|解除|アンロック|구매|구입|잠금\s*해제|покупк|купи|купл|разблок|придб|розблок|αγορ|ξεκλειδ", re.I)
 
 #: "Every device" / "all platforms" / "five platforms" without naming any: a quantifier, up to two words, the noun.
 _GAP = r"\W+(?:\w+\W+){0,2}?"
@@ -68,7 +68,7 @@ EVERYWHERE = re.compile("|".join([
 #: "separate", in the eleven languages. Words that also mean ownership ("own", "propre") are NOT here:
 #: "what you already own" must not pass for it.
 SEPARATE = re.compile(
-    r"separate|independient|independent|\b(its|their) own\b(?:\W+\w+){0,2}?\W+(purchase|licen[cs]e)|separat|separad|gesondert|getrennt|"
+    r"separate|independient|independent|\b(its|their) own\b(?:\W+\w+){0,2}?\W+(purchase|licen[cs]e)|separat|separad|aparte|gesondert|getrennt|"
     r"eigene[nm]? Kauf|séparé|distinct|propre achat|compra propia|compra própria|propi[oa] acquisto|"
     r"acquisto propri|独立|別々|別途|別の購入|個別に|별도|따로|отдельн|раздельн|окрем|відокрем|χωριστ|ξεχωριστ|"
     r"δική της αγορά|own licen[cs]e|"
