@@ -10,7 +10,7 @@ from .languages import FOREIGN, NATIVE, base, plural_forms
 #: Every format specifier, positional or not; `%arg` is how a substitution writes its number. The space flag is
 #: left out: "25 % faster" is a percent sign, not `% f`.
 #: A named placeholder (`{name}`, `{coins}`), as JS and Python templates write them; order is free.
-PLACEHOLDER = re.compile(r"\{(?:[A-Za-z_][A-Za-z0-9_]*|[0-9]+)\}")
+PLACEHOLDER = re.compile(r"\{(?:[A-Za-z_][A-Za-z0-9_]*|[0-9]+)(?::[A-Za-z0-9_.,%-]+)?\}")   # {n}, {0}, {sum:eur}
 SPECIFIER = re.compile(r"%(?:arg|(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?(?:ll|l|h|hh|z|t|q)?[@dioufFeEgGxXcsplu%])")
 
 

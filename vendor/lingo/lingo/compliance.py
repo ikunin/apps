@@ -90,15 +90,22 @@ def _untranslated(term, target, language, decision):
                      f"{term['source']!r} left in the source language")]
 
 
-def _decided(term, target, language):
+def _decision(term, language):
     decided = term.get("languages") or {}
-    decision = decided.get(language) or decided.get(base(language))   # fr-CA reads fr's decision
+    return decided.get(language) or decided.get(base(language))       # fr-CA reads fr's decision
+
+
+def _decided(term, target, language, others=frozenset()):
+    """`others`: words another term the source names allows ("Einkommen" → income beside "Einnahmen" → revenue):
+    such a word is that term's, not a rejected variant of this one."""
+    decision = _decision(term, language)
     rejected = {v.casefold() for v in (decision or {}).get("rejected") or []}
     found = [] if term["source"].casefold() in rejected else _untranslated(term, target, language, decision)
     if not decision:
         return found
     found += [_finding("error", term, f"rejected variant {variant!r} for {term['source']!r}")
-             for variant in decision.get("rejected") or [] if rejected_in(target, variant, language)]
+             for variant in decision.get("rejected") or []
+             if variant.casefold() not in others and rejected_in(target, variant, language)]
     status = decision.get("status")
     if status in BINDING and not any(contains(target, word, language) for word in accepted(decision)):
         severity = "error" if status == "approved" else "warning"
@@ -117,11 +124,14 @@ def check(source, target, language, terms):
     """Findings for one translated unit against the merged termbase (named placeholders are code, not words)."""
     source, target = masked(source), masked(target)
     found = family_strangers(terms, source, target)
-    for term in _named(terms, source):
+    named = _named(terms, source)
+    for term in named:
         if term.get("kind") == "proper-name":
             found += _proper_name(term, target, language)
         else:
-            found += _decided(term, target, language)
+            others = {w.casefold() for t in named if t is not term and (d := _decision(t, language))
+                      and d.get("status") in BINDING for w in accepted(d)}
+            found += _decided(term, target, language, others)
     return found
 
 

@@ -3,7 +3,6 @@
 The lproj folder is named by the language itself (de, pt-BR), not by a store locale. A rewrite touches only the
 values that changed; comments, order and spacing stay as written.
 """
-import fnmatch
 import os
 import re
 
@@ -86,10 +85,6 @@ class StringsAdapter(Adapter):
         source_keys = {u.key for u in found if u.language == self.source}
         implicit = sorted({u.key for u in found} - source_keys)
         return found + [Unit(self.name, key, self.source, key, translatable=self._translatable(key)) for key in implicit]
-
-    def _translatable(self, key):
-        """False for a key lingo.yml's `source_only` globs name (a DEBUG-only string kept in the source language)."""
-        return not any(fnmatch.fnmatchcase(key, glob) for glob in self.spec.get("source_only", []))
 
     def write(self, language, updates):
         raw = self._read(language)
