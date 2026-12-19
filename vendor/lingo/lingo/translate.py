@@ -105,6 +105,8 @@ def _validate(entry, sources, language, terms, limit_table, protected, counts=Fa
 def merge(project, language, entries, terms, lock):
     """Validate every entry, then write them all and accept their sources into the lock; returns the problems
     (non-empty: nothing was written)."""
+    if language not in [*project.languages, *project.regional]:
+        return [f"{language!r} is not one of this project's languages ({', '.join(project.languages)}): nothing written"]
     units, terms = project.units(), gate.own(terms, project.app)
     sources = _grouped(u for u in units if u.language == project.source)
     protected, problems, writes = compliance.protected_names(terms), [], defaultdict(dict)

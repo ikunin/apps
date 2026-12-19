@@ -5,6 +5,7 @@ from .jsmodule import JsModuleAdapter
 from .folderjson import FolderJsonAdapter
 from .keyedjson import KeyedJsonAdapter
 from .mdfolder import MarkdownFolderAdapter
+from .play import PlayMetadataAdapter
 from .pydict import PythonDictAdapter
 from .strings import StringsAdapter
 from .xcstrings import XcstringsAdapter
@@ -12,4 +13,4 @@ from .xcstrings import XcstringsAdapter
 ADAPTERS = {cls.kind: cls for cls in (XcstringsAdapter, FastlaneMetadataAdapter, IapJsonAdapter,
                                       CaptionsJsonAdapter, StringsAdapter,
                                       PythonDictAdapter, JsModuleAdapter, KeyedJsonAdapter,
-                                      FolderJsonAdapter, MarkdownFolderAdapter)}
+                                      FolderJsonAdapter, MarkdownFolderAdapter, PlayMetadataAdapter)}

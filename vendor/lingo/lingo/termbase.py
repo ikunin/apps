@@ -169,27 +169,39 @@ def _end(lines, start, deeper_than):
     return end
 
 
+def _list_indent(lines):
+    """How deep the file lists its terms: 0 for `- id:` (yaml.safe_dump's way), 2 for `  - id:`. Two when empty."""
+    for line in lines:
+        found = re.match(r"^( *)- (\{\s*)?id:", line)
+        if found:
+            return len(found.group(1))
+    return 2
+
+
 def splice(raw, entry, language):
     """`raw` with `entry`'s decision for `language` written in place: only that language's lines change (a one-line
-    entry is rewritten as a block; an id the file lacks is appended). Comments and layout elsewhere stay."""
+    entry is rewritten as a block; an id the file lacks is appended). Comments and layout elsewhere stay, and the
+    file's own list indent is kept (MorseHero's termbase lists at column 0)."""
     lines = raw.split("\n")
-    pattern = re.compile(r"^  - (\{\s*)?id: " + re.escape(entry["id"]) + r"\s*[,}]?\s*$|^  - \{\s*id: "
-                         + re.escape(entry["id"]) + r"\s*,")
+    n = _list_indent(lines)
+    item, key, lang = " " * n, " " * (n + 2), " " * (n + 4)
+    pattern = re.compile("^" + item + r"- (\{\s*)?id: " + re.escape(entry["id"]) + r"\s*[,}]?\s*$|^" + item
+                         + r"- \{\s*id: " + re.escape(entry["id"]) + r"\s*,")
     start = next((i for i, line in enumerate(lines) if pattern.match(line)), None)
     if start is None:
-        return raw.rstrip("\n") + "\n" + _block([entry], 2)
-    end = _end(lines, start, 2)
-    if lines[start].startswith("  - {"):
-        return "\n".join(lines[:start]) + "\n" + _block([entry], 2) + "\n".join(lines[end:])
-    new = _block({language: entry["languages"][language]}, 6).rstrip("\n").split("\n")
-    head = next((i for i in range(start, end) if lines[i] == "    languages:"), None)
+        return raw.rstrip("\n") + "\n" + _block([entry], n)
+    end = _end(lines, start, n)
+    if lines[start].startswith(item + "- {"):
+        return "\n".join(lines[:start]) + "\n" + _block([entry], n) + "\n".join(lines[end:])
+    new = _block({language: entry["languages"][language]}, n + 4).rstrip("\n").split("\n")
+    head = next((i for i in range(start, end) if lines[i] == key + "languages:"), None)
     if head is None:
-        lines[end:end] = ["    languages:"] + new
+        lines[end:end] = [key + "languages:"] + new
     else:
-        stop = _end(lines, head, 4)
-        at = next((i for i in range(head + 1, stop) if lines[i].startswith(f"      {language}:")), None)
+        stop = _end(lines, head, n + 2)
+        at = next((i for i in range(head + 1, stop) if lines[i].startswith(f"{lang}{language}:")), None)
         if at is None:
             lines[stop:stop] = new
         else:
-            lines[at:_end(lines, at, 6)] = new
+            lines[at:_end(lines, at, n + 4)] = new
     return "\n".join(lines)
