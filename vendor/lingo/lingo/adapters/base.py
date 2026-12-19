@@ -3,6 +3,7 @@
 A new format (Android strings.xml, web JSON, .strings, a Python dict site table) is one subclass registered in
 `lingo.adapters.ADAPTERS`; nothing else in lingo knows file formats.
 """
+import fnmatch
 import json
 import os
 from dataclasses import dataclass
@@ -43,6 +44,10 @@ class Adapter:
 
     def locale_of(self, language):
         return next((loc for loc, lang in self.locales.items() if lang == language), language)
+
+    def _translatable(self, key):
+        """False for a key lingo.yml's `source_only` globs name (a text kept in the source language on purpose)."""
+        return not any(fnmatch.fnmatchcase(key, glob) for glob in self.spec.get("source_only", []))
 
     def units(self):
         raise NotImplementedError

@@ -2,11 +2,14 @@
 from .base import Adapter, Unit  # noqa: F401
 from .store import CaptionsJsonAdapter, FastlaneMetadataAdapter, IapJsonAdapter
 from .jsmodule import JsModuleAdapter
+from .folderjson import FolderJsonAdapter
 from .keyedjson import KeyedJsonAdapter
+from .mdfolder import MarkdownFolderAdapter
 from .pydict import PythonDictAdapter
 from .strings import StringsAdapter
 from .xcstrings import XcstringsAdapter
 
 ADAPTERS = {cls.kind: cls for cls in (XcstringsAdapter, FastlaneMetadataAdapter, IapJsonAdapter,
                                       CaptionsJsonAdapter, StringsAdapter,
-                                      PythonDictAdapter, JsModuleAdapter, KeyedJsonAdapter)}
+                                      PythonDictAdapter, JsModuleAdapter, KeyedJsonAdapter,
+                                      FolderJsonAdapter, MarkdownFolderAdapter)}
