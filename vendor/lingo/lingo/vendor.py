@@ -121,11 +121,18 @@ def canonical():
         return lookup(handle.read())
 
 
+def pinned_copy(folder):
+    """Is `folder` a pinned copy of lingo (a vendor/lingo with its manifest), such as the one a kit pins for itself."""
+    return (os.path.basename(folder) == "lingo" and os.path.basename(os.path.dirname(folder)) == "vendor"
+            and os.path.exists(os.path.join(folder, MANIFEST)))
+
+
 def deviations(app):
     """[(path, why)]: every place in `app` that reaches lingo other than the one way (canonical lookup, MAKE_CALL)."""
     found, wanted, copy_dir = [], canonical(), os.path.join(app, "vendor", "lingo")
     for folder, dirs, files in os.walk(app):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP and os.path.join(folder, d) != copy_dir)
+        dirs[:] = sorted(d for d in dirs if d not in SKIP and os.path.join(folder, d) != copy_dir
+                         and not pinned_copy(os.path.join(folder, d)))
         for name in sorted(files):
             if not (name.endswith(".py") or name == "Makefile"):
                 continue
