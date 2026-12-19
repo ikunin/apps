@@ -132,7 +132,7 @@ header.site .wrap { display: flex; align-items: center; gap: 1rem 1.5rem; flex-w
   border-radius: 0.42rem;
   display: block;
   flex: none;
-  box-shadow: 0 0 1rem rgba(254, 213, 8, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 /* Centred, not stretched: the badge is taller than a nav link, and a flex
@@ -257,28 +257,13 @@ nav.site .store-for:hover { background: none; }
 
 .hero { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2rem, 5vw, 3.5rem); text-align: center; }
 
+/* A plain line above the headline (which devices), not a chip: tracked caps
+   in a pill above an h1 is the most templated hero there is. */
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--ink-2);
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  margin-bottom: 1.5rem;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 0.45rem; height: 0.45rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0.6rem var(--accent);
+  margin: 0 0 1rem;
 }
 
 h1 {
@@ -290,14 +275,9 @@ h1 {
   text-wrap: balance;
 }
 
-/* One phrase carries the colour, so the headline has a focal point without
-   turning into a rainbow. */
-.glow {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--pink) 45%, var(--violet) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+/* One phrase carries the colour, so the headline has a focal point. Solid,
+   not a gradient: gradient text is decoration, and it reads as a template. */
+.glow { color: var(--accent); }
 
 .lead {
   font-size: clamp(1.05rem, 1.1vw + 0.9rem, 1.3rem);
@@ -533,7 +513,7 @@ li { margin: 0.35rem 0; }
    166 px plus Apple's quarter-height clear space) inside a 16rem card. */
 .card.has-foot { display: flex; flex-direction: column; }
 .card-foot { margin-top: auto; padding-top: 1.25rem; display: flex; justify-content: center; }
-.card p { margin: 0; color: var(--dim); font-size: 0.96rem; }
+.card p { margin: 0; color: var(--ink-2); font-size: 0.96rem; }
 
 .card .icon {
   display: grid;
@@ -554,8 +534,7 @@ li { margin: 0.35rem 0; }
 .note {
   max-width: var(--measure);
   background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--line));
   border-radius: var(--radius-sm);
   padding: 1.15rem 1.35rem;
   margin: 1.75rem 0;
@@ -637,7 +616,6 @@ td em {
   width: 0.85rem; height: 0.85rem;
   border-radius: 0.3rem;
   background: var(--pack);
-  box-shadow: 0 0 0.8rem var(--pack);
   flex: none;
 }
 
@@ -667,11 +645,11 @@ td em {
   padding: 0.8rem 1.6rem;
   border-radius: 999px;
   text-decoration: none;
-  box-shadow: 0 0.6rem 1.6rem rgba(254, 213, 8, 0.22);
+  box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.35);
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
-.button:hover { transform: translateY(-2px); box-shadow: 0 0.9rem 2rem rgba(254, 213, 8, 0.3); }
+.button:hover { transform: translateY(-2px); box-shadow: 0 0.9rem 2rem rgba(0, 0, 0, 0.45); }
 
 .button.ghost {
   background: transparent;
@@ -708,7 +686,7 @@ td em {
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--line);
 }
-.legal h4 { margin: 1.75rem 0 0.4rem; font-size: 1rem; }
+.legal h4, .legal h3.sub { margin: 1.75rem 0 0.4rem; font-size: 1rem; letter-spacing: normal; }
 .legal-part .faq { margin-top: 0.5rem; }
 .legal-toc { padding-left: 1.2rem; }
 .legal-toc li { margin: 0.3rem 0; color: var(--dim); }
@@ -851,7 +829,7 @@ html:has(.zoom-view:popover-open) { overflow: hidden; }
 
 .lockup div { min-width: 12rem; flex: 1; }
 .lockup h3 { margin: 0 0 0.2rem; font-size: 1.15rem; }
-.lockup p { margin: 0; color: var(--dim); font-size: 0.95rem; }
+.lockup p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
 
 /* Screen blending assumes a dark ground. In light mode the artwork needs to
    keep its own black instead. */
@@ -937,7 +915,7 @@ footer.site nav.languages a[aria-current="page"] {
     background: color-mix(in oklab, var(--bg) 82%, transparent);
   }
   .shots img { border-color: rgba(0, 0, 0, 0.10); background: #111; }
-  .button { box-shadow: 0 0.6rem 1.6rem rgba(107, 61, 240, 0.22); }
+  .button { box-shadow: 0 0.6rem 1.6rem rgba(20, 17, 42, 0.18); }
   tbody tr:hover td { background: rgba(0, 0, 0, 0.02); }
   nav.site a:hover, footer.site a:hover { background: rgba(0, 0, 0, 0.05); }
 }

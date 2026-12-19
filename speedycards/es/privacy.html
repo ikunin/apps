@@ -46,9 +46,9 @@
 
 <section>
   <h2>Política de privacidad</h2>
-  <p class="muted">Última actualización: 12&nbsp;de&nbsp;diciembre&nbsp;de&nbsp;2026. Se aplica a la app SpeedyCards y a este sitio.</p>
+  <p class="muted">Última actualización: 19&nbsp;de&nbsp;diciembre&nbsp;de&nbsp;2026. Se aplica a la app SpeedyCards y a este sitio.</p>
 
-  <div class="note"><p><strong>SpeedyCards no recoge nada.</strong> No hay SDK de analíticas, ni informes de fallos, ni publicidad, ni rastreo, ni cuenta. La app no hace ninguna petición de red por su cuenta: el único servidor con el que habla es el App&nbsp;Store de Apple, y solo al comprar o restaurar.</p></div>
+  <div class="note"><p><strong>SpeedyCards no recoge nada.</strong> No hay SDK de analíticas, ni informes de fallos, ni publicidad, ni rastreo, ni cuenta. No tenemos ningún servidor, y la app no hace ninguna petición de red por su cuenta. Solo habla con servicios de Apple: el App&nbsp;Store cuando compra o restaura algo, Game&nbsp;Center si tiene la sesión iniciada en él, y su propio iCloud para sincronizar las rachas y el XP.</p></div>
 
   <h3>Qué se queda en su dispositivo</h3>
   <p>Todo. En concreto:</p>
@@ -56,19 +56,18 @@
     <li>Sus mejores tiempos, rachas, XP y rango de mesa</li>
     <li>Qué tapetes ha ganado o comprado, y el registro local de sus compras</li>
     <li>Sus ajustes: sonido, vibración, notificaciones, en qué mesa juega</li>
-    <li>Las copias de seguridad que decida guardar, que son archivos zip normales escritos donde usted los ponga</li>
   </ul>
-  <p>No subimos nada de esto. Las rachas y el XP viven además en &lt;strong&gt;su propio almacenamiento clave-valor de iCloud&lt;/strong&gt;, que se sincroniza entre sus dispositivos con su cuenta de Apple: nosotros no podemos leerlo. Borrar la app borra la copia local; las compras vuelven con «Restaurar compras», porque ese registro lo lleva Apple.</p>
+  <p>No subimos nada de esto. Las rachas y el XP viven además en &lt;strong&gt;su propio almacenamiento clave-valor de iCloud&lt;/strong&gt;, que se sincroniza entre sus dispositivos con su Cuenta de Apple: nosotros no podemos leerlo. Borrar la app borra la copia local; las compras vuelven con «Restaurar compras», porque ese registro lo lleva Apple. Si tiene la sesión iniciada en &lt;strong&gt;Game&amp;nbsp;Center&lt;/strong&gt;, sus puntuaciones y logros van a Apple con su perfil de Game&amp;nbsp;Center, y se aplican las condiciones de privacidad de la propia Apple; el juego se puede jugar por completo sin iniciar sesión.</p>
 
   <h3>Compras</h3>
-  <p>SpeedyCards&nbsp;Pro, la Edición Apple Watch, los tapetes y las propinas son compras únicas gestionadas por completo por Apple. Nunca vemos sus datos de pago, su cuenta de Apple ni su nombre. La app le pregunta a Apple qué tiene usted y guarda la respuesta en el dispositivo para que lo comprado siga funcionando sin conexión.</p>
-  <p>Las compras se comparten en familia. Si alguien de su grupo familiar comparte una compra con usted, Apple le dice a la app que tiene derecho a ella, y nada sobre quién es esa persona.</p>
+  <p>SpeedyCards&nbsp;Pro, la Edición Apple Watch, los tapetes y las propinas son compras únicas gestionadas por completo por Apple. Nunca vemos sus datos de pago, su Cuenta de Apple ni su nombre. La app le pregunta a Apple qué tiene usted y guarda la respuesta en el dispositivo para que lo comprado siga funcionando sin conexión.</p>
+  <p>SpeedyCards&amp;nbsp;Pro, la Edición Apple Watch, los tapetes y el pack de tapetes se comparten en familia; las propinas no, porque Apple no comparte las compras consumibles. Si alguien de su grupo familiar comparte una compra con usted, Apple le dice a la app que tiene derecho a ella, y nada sobre quién es esa persona.</p>
 
   <h3>Menores</h3>
   <p>El juego no recoge información personal de nadie, de ninguna edad. No hay chat, ni contenido de usuario, ni función social, ni navegador, ni publicidad. Un desafío de duelo lleva un número de reparto y un tiempo, y nada sobre quién lo envió.</p>
 
   <h3>API que requieren justificación</h3>
-  <p>Apple exige declarar ciertas API y el motivo de su uso. SpeedyCards declara exactamente una: <code>UserDefaults</code>, con el motivo <code>CA92.1</code>: guardar sus propios ajustes en su propio dispositivo. La declaración viaja con la app como <code>PrivacyInfo.xcprivacy</code>, y su lista de datos recogidos está vacía.</p>
+  <p>Apple exige declarar ciertas API y el motivo de su uso. SpeedyCards declara dos: <code>UserDefaults</code>, con el motivo <code>CA92.1</code> (guardar sus propios ajustes en su propio dispositivo), y la hora de arranque del sistema, con el motivo <code>35F9.1</code> (medir cuánto tiempo pasa durante una partida, para el reloj del juego). La declaración viaja con la app como <code>PrivacyInfo.xcprivacy</code>, y su lista de datos recogidos está vacía.</p>
 
   <h3>Cambios</h3>
   <p>Si esta política cambia, la fecha de arriba cambia con ella. Un cambio que redujera su privacidad llegaría con una versión nueva de la app y se describiría en sus notas de versión.</p>

@@ -46,9 +46,9 @@
 
 <section>
   <h2>Privacy Policy</h2>
-  <p class="muted">Last updated 12&nbsp;December&nbsp;2026. Applies to the SpeedyCards app and this website.</p>
+  <p class="muted">Last updated 19&nbsp;December&nbsp;2026. Applies to the SpeedyCards app and this website.</p>
 
-  <div class="note"><p><strong>SpeedyCards collects nothing.</strong> There is no analytics SDK, no crash reporter, no advertising, no tracking, and no account. The app makes no network request of its own — the only server it ever talks to is Apple's App&nbsp;Store, and only when you buy or restore something.</p></div>
+  <div class="note"><p><strong>SpeedyCards collects nothing.</strong> There is no analytics SDK, no crash reporter, no advertising, no tracking, and no account. We run no server, and the app makes no network request of its own. It talks only to Apple's services: the App&nbsp;Store when you buy or restore something, Game&nbsp;Center if you are signed in to it, and your own iCloud to sync streaks and XP.</p></div>
 
   <h3>What stays on your device</h3>
   <p>Everything. Specifically:</p>
@@ -56,19 +56,18 @@
     <li>Your best times, streaks, XP and Table Rank</li>
     <li>Which table themes you have earned or bought, and the local record of your purchases</li>
     <li>Your settings — sound, haptics, notifications, which table you are playing on</li>
-    <li>Backups you choose to save, which are ordinary zip files written wherever you put them</li>
   </ul>
-  <p>None of it is uploaded to us. Streaks and XP also live in &lt;strong&gt;your own iCloud key-value storage&lt;/strong&gt;, which syncs between your devices under your Apple Account — we cannot read it. Deleting the app deletes the local copy; purchases come back with Restore Purchases, because Apple keeps that record, not us.</p>
+  <p>None of it is uploaded to us. Streaks and XP also live in &lt;strong&gt;your own iCloud key-value storage&lt;/strong&gt;, which syncs between your devices under your Apple Account — we cannot read it. Deleting the app deletes the local copy; purchases come back with Restore Purchases, because Apple keeps that record, not us. If you are signed in to &lt;strong&gt;Game&amp;nbsp;Center&lt;/strong&gt;, your scores and achievements go to Apple under your Game&amp;nbsp;Center profile, and Apple&#x27;s own privacy terms apply; the game is fully playable signed out.</p>
 
   <h3>Purchases</h3>
   <p>SpeedyCards&nbsp;Pro, the Apple Watch Edition, table themes and tips are one-time purchases handled entirely by Apple. We never see your payment details, your Apple Account, or your name. The app asks Apple what you own and stores the answer on the device so that what you bought keeps working offline.</p>
-  <p>Purchases are Family Shareable. If a member of your family group shares a purchase with you, Apple tells the app that you are entitled to it — and nothing about who that person is.</p>
+  <p>SpeedyCards&amp;nbsp;Pro, the Apple Watch Edition, the table themes and the theme bundle are Family Shareable; tips are not, because Apple does not share consumable purchases. If a member of your family group shares a purchase with you, Apple tells the app that you are entitled to it — and nothing about who that person is.</p>
 
   <h3>Children</h3>
   <p>The game collects no personal information from anyone, of any age. There is no chat, no user-generated content, no social feature, no web browser and no advertising. A duel challenge carries a deal number and a time, and nothing about who sent it.</p>
 
   <h3>Required-reason APIs</h3>
-  <p>Apple requires apps to declare certain APIs and why they are used. SpeedyCards declares exactly one: <code>UserDefaults</code>, under reason <code>CA92.1</code> — storing your own settings on your own device. The declaration ships in the app as <code>PrivacyInfo.xcprivacy</code>, and its collected-data list is empty.</p>
+  <p>Apple requires apps to declare certain APIs and why they are used. SpeedyCards declares two: <code>UserDefaults</code>, under reason <code>CA92.1</code> — storing your own settings on your own device — and the system boot time, under reason <code>35F9.1</code> — measuring how much time has passed during a round, for the game clock. The declaration ships in the app as <code>PrivacyInfo.xcprivacy</code>, and its collected-data list is empty.</p>
 
   <h3>Changes</h3>
   <p>If this policy ever changes, the date at the top changes with it. A change that reduced your privacy would come with a new version of the app, and would be described in that version&#x27;s release notes.</p>
