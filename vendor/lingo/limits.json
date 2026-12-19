@@ -10,6 +10,11 @@
   "reply": 4000,
   "purchase_description": 55,
   "tv_privacy_text": 4000,
+  "iap_name": 30,
+  "play_title": 30,
+  "play_short_description": 80,
+  "play_full_description": 4000,
+  "play_release_notes": 500,
   "letter": 2000
  },
  "LISTING_FIELDS": [

@@ -9,10 +9,21 @@ from .base import Adapter, Unit, read_json, write_json
 REVIEW_TEXT = {"notes": "review_notes"}
 
 
-def _read_text(path):
+def read_text(path):
     with open(path, encoding="utf-8") as handle:
         raw = handle.read()
     return raw[:-1] if raw.endswith("\n") else raw
+
+
+def write_text(path, text):
+    """`text` into a listing's .txt file, keeping the file's own final newline (a new file gets one)."""
+    newline = True
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as handle:
+            newline = handle.read().endswith("\n")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text.rstrip("\n") + ("\n" if newline else ""))
 
 
 class FastlaneMetadataAdapter(Adapter):
@@ -26,11 +37,11 @@ class FastlaneMetadataAdapter(Adapter):
             for field in limits.listing_fields():
                 path = os.path.join(self.path(), locale, f"{field}.txt")
                 if os.path.exists(path):
-                    found.append(Unit(self.name, field, language, _read_text(path), field=field))
+                    found.append(Unit(self.name, field, language, read_text(path), field=field))
         for name, field in REVIEW_TEXT.items():
             path = os.path.join(self.path(), "review_information", f"{name}.txt")
             if os.path.exists(path):
-                found.append(Unit(self.name, f"review_information/{name}", self.source, _read_text(path),
+                found.append(Unit(self.name, f"review_information/{name}", self.source, read_text(path),
                                   field=field, translatable=False))
         return found
 
@@ -38,13 +49,7 @@ class FastlaneMetadataAdapter(Adapter):
         folder = os.path.join(self.path(), self.locale_of(language))
         os.makedirs(folder, exist_ok=True)
         for (key, _form), text in updates.items():
-            path = os.path.join(folder, f"{key}.txt")
-            newline = True
-            if os.path.exists(path):
-                with open(path, encoding="utf-8") as handle:
-                    newline = handle.read().endswith("\n")
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(text.rstrip("\n") + ("\n" if newline else ""))  # the file's own final newline, once
+            write_text(os.path.join(folder, f"{key}.txt"), text)
 
 
 class IapJsonAdapter(Adapter):
