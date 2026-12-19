@@ -585,6 +585,15 @@ check("the warranty clause keeps the statutory rights and the unlimited cases",
       any("statutory rights" in b[1] for b in legal.warranty("en"))
       and any("gross negligence" in b[1] for b in legal.warranty("en")))
 
+# A numbered heading straight under the page's h2 must not skip to h4.
+numbered = legal.page(MAIL_SITE, "en", "terms.html", title="T", description="D",
+                      headline="H", blocks=[legal.subheading("1. Who"), p("x"),
+                                            legal.part("Box", [legal.subheading("Inner")])])
+check("a subheading outside a part is an h3 that looks like an h4",
+      '<h3 class="sub">1. Who</h3>' in numbered and "<h4>1. Who</h4>" not in numbered)
+check("and inside a part it stays an h4, under the part's h3",
+      "<h4>Inner</h4>" in numbered)
+
 # The template is what a new app copies, and a placeholder address that still
 # resolves as a link is the one kind of TODO nothing catches later.
 legal_src = (TEMPLATE / "make_site_legal.py").read_text(encoding="utf-8")

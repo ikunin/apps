@@ -128,6 +128,7 @@ _RENDER = {
     "note": lambda v: f'  <div class="note"><p>{v}</p></div>\n',
     "h3": lambda v: f"  <h3>{v}</h3>\n",
     "h4": lambda v: f"  <h4>{v}</h4>\n",
+    "h3sub": lambda v: f'  <h3 class="sub">{v}</h3>\n',
     "part": _part,
     "toc": _toc,
     "ul": lambda v: "  <ul>\n" + "".join(f"    <li>{i}</li>\n" for i in v) + "  </ul>\n",
@@ -137,7 +138,7 @@ _RENDER = {
 }
 
 #: Blocks that open a new thought, and get a blank line above them.
-_BREAK_BEFORE = {"h3", "h4", "note", "dl", "part", "toc"}
+_BREAK_BEFORE = {"h3", "h4", "h3sub", "note", "dl", "part", "toc"}
 #: Blocks after which a blank line reads better — a dateline is not part of
 #: the paragraph that follows it.
 _BREAK_AFTER = {"muted"}
@@ -232,6 +233,9 @@ def page(site, language, name, *, title, description, headline, blocks,
         blocks = list(blocks) + [website(site, language)]
     if say_which_version_governs:
         blocks = list(blocks) + governing(language, name)
+    # A `subheading` outside any part sits right under the page's h2: an h4
+    # there skips a level. It is an h3 that looks like an h4.
+    blocks = [("h3sub", v) if kind == "h4" else (kind, v) for kind, v in blocks]
     body = render(blocks)
     main = (
         '<main class="legal"><div class="wrap">\n\n'
