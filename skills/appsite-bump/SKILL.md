@@ -81,6 +81,23 @@ git push origin main
 python3 vendor/appsite/publish.py --app <slug> --site site    # ONLY if site/ changed
 ```
 
+**Publishing ships the whole `site/`, not only the bump.** If the app's own
+session merged site work to `main` without publishing it (new legal pages
+waiting for an owner's approval or a launch date), the bump's publish puts that
+live too. On 20 Dec 2026 it did exactly that with HarborRush's Android terms.
+So before publishing, compare the built site with what is live, and expect only
+the bump's own hunks:
+
+```sh
+git -C <kit> fetch -q origin gh-pages
+git -C <kit> archive origin/gh-pages <slug> | tar -x -C /tmp/live-<slug>
+diff -rq /tmp/live-<slug>/<slug> site | grep -v app.json
+```
+
+Every file that differs must be one the bump changed. Any other file is that
+session's unpublished work: push the bump, do not publish, and tell the
+session (and the owner) that the site is ready to publish whenever they choose.
+
 Publishing rebuilds the root index from every card on the branch, so a publish
 is never local to one app. Afterwards, confirm the branch rather than the
 page — GitHub's CDN serves the old copy for a few minutes:
