@@ -959,6 +959,15 @@ check("a name the termbase keeps as written passes, numbered or not",
 check("an allowed value only counts as a whole word",
       coverage.left_behind(_page("en", "<p>Dear Dora</p>"), _page("fr", "<p>Dear Dora</p>"),
                            "fr", [], {"D", "Dear"}) == ["Dear Dora"])
+DECORATED_EN = _page("en", "<p>♪ Sascha Ende ·</p><p>“Lucky Draw” —</p>")
+DECORATED_FR = _page("fr", "<p>♪ Sascha Ende ·</p><p>“Lucky Draw” —</p>")
+check("a term holds the name, not the page's decoration around it",
+      coverage.left_behind(DECORATED_EN, DECORATED_FR, "fr", [],
+                           {"Sascha Ende", "Lucky Draw"}) == [])
+check("nor does a unit lingo keeps",
+      coverage.left_behind(DECORATED_EN, DECORATED_FR, "fr",
+                           [("« Lucky Draw » et Sascha Ende", '"Lucky Draw" and Sascha Ende')],
+                           set()) == [])
 check("a match with some other unit is a coincidence, not a decision",
       coverage.left_behind(_page("en", "<p>Play Lucky Draw tonight now</p>"),
                            _page("fr", "<p>Play Lucky Draw tonight now</p>"),

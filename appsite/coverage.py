@@ -44,6 +44,7 @@ _NOT_PROSE = {"script", "style", "code", "pre"}
 _DATA = re.compile(r"^[\w.+-]+@[\w.-]+$"                 # an address
                    r"|^(https?://)?[\w-]+(\.[\w-]+)+(/\S*)?$")  # a domain or URL
 _NUMBERED = re.compile(r"^\d+(\.\d+)*\.?\s+")          # "3. " before a heading
+_EDGES = re.compile(r"^[\W_]+|[\W_]+$")                # "♪ ", " ·", quotes, dashes
 _LETTERS = re.compile(r"[^\W\d_]{2}")
 
 
@@ -137,7 +138,9 @@ def left_behind(english, translated, language, kept_here, allowed):
     pieces = set(allowed) | {mine for mine, theirs in kept_here if mine == theirs}
     found = []
     for text in texts(translated, language):
-        bare = _NUMBERED.sub("", text)
+        # The page's decoration is not the text: a credit's "♪ … ·", a
+        # title's quotes. A term or a unit holds the name, not the punctuation.
+        bare = _EDGES.sub("", _NUMBERED.sub("", text))
         if text not in original or not _LETTERS.search(bare) or _DATA.match(bare):
             continue
         if _only(bare, pieces):
