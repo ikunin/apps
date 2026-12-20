@@ -162,7 +162,10 @@ def governing(language, name):
     clause = LANGUAGES[language].governing
     if not clause:
         return []
-    original = link(f"../{name}", ORIGINAL_LINK_LABEL)
+    # The word is English on every page, and says so: a screen reader then
+    # reads it in English rather than in this page's voice.
+    original = (f'<a href="../{name}" hreflang="en" lang="en">'
+                f'{ORIGINAL_LINK_LABEL}</a>')
     return [muted(clause.format(link=original))]
 
 

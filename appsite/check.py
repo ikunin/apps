@@ -14,6 +14,8 @@ import re
 import sys
 from html.parser import HTMLParser
 
+from . import coverage
+
 
 class Links(HTMLParser):
     """Every href and src on a page, with the line it came from."""
@@ -303,6 +305,10 @@ def main(site, *, required, impressum="impressum.html"):
     problems, pages = check_pages(site, required=required, impressum=impressum)
     listing = check_listing_urls(site) + check_listing_limits(site) \
         + check_copyright(site)
+    # Last, and only on a site that holds together: it reads every page back.
+    translated, translated_ok = ([], []) if problems or listing \
+        else coverage.main(site)
+    listing += translated
 
     for problem in problems + listing:
         print(f"  FAIL {problem}")
@@ -316,4 +322,6 @@ def main(site, *, required, impressum="impressum.html"):
     print("  ok   the listing URLs point into this site, in every locale")
     print("  ok   every listing field is within App Store Connect's limits")
     print(f"  ok   the copyright line is the one every app uses")
+    for line in translated_ok:
+        print(f"  ok   {line}")
     print("\nall tests passed")

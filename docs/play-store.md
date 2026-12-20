@@ -112,9 +112,14 @@ The plan closes all three, then adds Play's own needs.
     to the app's `lingo.yml`. lingo already has this adapter, with Play's
     locale codes and the `play_*` field limits. The kit adds **no**
     `play_locale` and **no** Play limit table (R1.3).
-  - the app's Android strings (`res/values*/strings.xml`), once the Android
-    build exists. lingo has no Android-resources adapter yet: per the owner's
-    rule (20 Dec) that is **asked of the lingo session**, never worked around.
+  - the app's Android strings: `lingo android` writes `res/values*/strings.xml`
+    (and an optional Kotlin key map and json tables) **from the surfaces lingo
+    already reads**: the iOS catalogues, `.strings`, `.stringsdict` (lingo
+    8c00639). The iOS text is the single source. Android-only text is its own
+    surface (`android/l10n/Android.xcstrings`) or a `<key>.android` key.
+    `lingo check` flags an export that is stale or can't be converted. A
+    hand-written `strings.xml` is text outside lingo, and lingo never reads or
+    writes one.
 
 ### L2. Terms before text: store vocabulary is decided once
 These go into the termbase with evidence, status `verified`, and are binding:
@@ -140,8 +145,14 @@ pointing at the kit's entry. A shared termbase is **asked of the lingo session**
   the English, except termbase keep-source terms, numbers and code, fails.
   The same check fails a language page that lacks a part (a missing "On
   Android" in Greek, say).
-- **`make site` runs `lingo check`** (the kit's and the app's) before writing.
-  A stale or unmerged unit stops the build, so it never reaches gh-pages (R3.2, R3.9).
+- **`make site` runs `lingo check`** (the kit's and the app's) in its final
+  check. A stale or unmerged unit fails the build, so it never reaches gh-pages
+  (R3.2, R3.8).
+- *Built (kit step 1):* `appsite/coverage.py`, fed by `lingo export` (lingo
+  d01a4ab) and its `verbatim` terms (lingo 0b75c34). A text identical to the
+  English passes only if the **same unit** carries it in its source and its
+  translation, the termbase keeps it as written, the kit put it there as a value,
+  or the markup marks it as another language.
 
 ### L4. The order of work for any new text
 1. English drafted;
@@ -165,7 +176,11 @@ every iOS-only app rendering byte-identically.
 
 1. **lingo coverage first** (L1 kit side, L3): `nav.py` surface; the rendered
    translation gate; `make site` running `lingo check`. **This is useful
-   without Android**, and it may find leftovers on today's sites.
+   without Android**, and it found real faults on its first run: the Impressum's
+   German body was not marked `lang="de"` on the ten translated pages (fixed
+   here), GrandSoiree had three game titles with no term decision (recorded by
+   its session), and tappymusic's songs page renders General MIDI instrument
+   names from a table outside lingo (tappymusic's to fix).
 2. **Badge and platform:**
    - add `badge.GOOGLE` and `PLATFORMS["android"]`;
    - `refresh_badges.py` fetches Google's eleven files;
@@ -259,7 +274,7 @@ says otherwise.
 | # | Finding | Resolution |
 |---|---|---|
 | R1.1 | `badge.box()` reads an SVG `viewBox`; Google's badge generator hands out raster/EPS, and its file has padding, so "measure the mark" had no code to stand on | `box()` learns the format, and the mark's bounds are measured by `refresh_badges.py` and committed as data (kit step 2) |
-| R1.2 | The kit emits **no JavaScript at all**; badge reordering would be its first script, `userAgentData` is Chromium-only, and iPadOS reports itself as a Mac. Two labelled badges already answer "which one is mine" | Dropped. Order comes from `stores` |
+| R1.2 | The kit emits **no JavaScript at all**; badge reordering would be its first script, `userAgentData` is Chromium-only, and iPadOS reports itself as a Mac. Two labelled badges already answer "which one is mine" | Dropped. Order comes from `stores`. The kit's own test "no script: the privacy policies promise none" confirms it |
 | R1.3 | v1 step 4 added `play_locale` and Play field limits to the kit, but lingo's `play-metadata` adapter already holds both (`PLAY_LOCALES`, `play_*` limits). A second copy breaks rule 2 | The kit does not read the Play listing; lingo owns it |
 | R1.4 | The device line "For iPhone and iPad" lives in each app, so 9 apps × 11 languages would be edited by hand per Android launch | Kit-spoken `devices` line built from `stores`, opt-in for byte identity |
 | R1.5 | The hero is read from the App Store subtitle, which may name iPhone and is then false for Android visitors | Single-platform headline check |
@@ -289,7 +304,7 @@ says otherwise.
 | R3.4 | Brand words could be transliterated ("Гугл Плей") | Keep-source terms; compliance catches them |
 | R3.5 | lingo has no termbase shared across projects; the kit and each app could decide "Family Library" differently | Decided in the kit; apps cite it; shared termbase asked of the lingo session |
 | R3.6 | One purchases table cannot serve the informal support page and the formal terms | Two tables, two registers |
-| R3.7 | Android `strings.xml` has no lingo adapter | Asked of the lingo session before the first Android build is translated |
+| R3.7 | v2 said Android `strings.xml` has no lingo adapter. Wrong: `lingo android` exports it from the iOS catalogues (8c00639) | Corrected after the lingo session's answer; a hand-written strings.xml is the one thing to avoid |
 | R3.8 | `make site` does not run lingo, so stale units can be published | `make site` runs `lingo check` |
 
 ## Sources

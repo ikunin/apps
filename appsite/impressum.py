@@ -151,6 +151,10 @@ def page(site, language, *, about=None, note=None):
         support = f'<a href="{site.local(language, "support.html")}">{LANGUAGES[language].nav["support"]}</a>'
         note = standard.format(support=support)
     markup = body(site, language, about=about)
+    # The § 5 text is German on every page. Said in the markup, a screen
+    # reader on the French page reads it in German instead of in French.
+    if language != "de":
+        markup = f'<div lang="de">\n{markup}</div>\n'
     if note:
         markup += f'\n  <div class="note">\n    <p>{note}</p>\n  </div>\n'
     main = ('<main class="legal"><div class="wrap">\n\n'

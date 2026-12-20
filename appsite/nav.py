@@ -1,0 +1,122 @@
+"""The words every page of every site shares: the menu labels and the governing-language clause.
+
+Data only, read by languages.py, so lingo can read and check them like the rest of the kit's
+text (l10n/lingo.yml, surface `nav`). `soon` sits under a store badge whose listing is not
+open yet (stores.way); `close` names the button that shuts an enlarged screenshot
+(blocks.zoomable). `governing` is said on every translated legal page: the English
+original never renders it, but it is the source the translations are made from.
+"Impressum" is not here: it is the German legal name of the page, the same in every language.
+"""
+
+TEXT = {
+ "en": {
+  "home": "Home",
+  "support": "Support",
+  "privacy": "Privacy",
+  "terms": "Terms",
+  "apps": "More apps",
+  "soon": "Coming soon",
+  "close": "Close",
+  "governing": "This is a translation. If the versions differ, the English version prevails: {link}.",
+ },
+ "de": {
+  "home": "Start",
+  "support": "Hilfe",
+  "privacy": "Datenschutz",
+  "terms": "Nutzung",
+  "apps": "Mehr Apps",
+  "soon": "Bald verfügbar",
+  "close": "Schließen",
+  "governing": "Dies ist eine Übersetzung. Maßgeblich ist im Zweifel die englische Fassung: {link}.",
+ },
+ "fr": {
+  "home": "Accueil",
+  "support": "Aide",
+  "privacy": "Confidentialité",
+  "terms": "Conditions",
+  "apps": "Autres apps",
+  "soon": "Bientôt disponible",
+  "close": "Fermer",
+  "governing": "Ceci est une traduction. En cas de divergence, la version anglaise fait foi : {link}.",
+ },
+ "es": {
+  "home": "Inicio",
+  "support": "Ayuda",
+  "privacy": "Privacidad",
+  "terms": "Condiciones",
+  "apps": "Más apps",
+  "soon": "Próximamente",
+  "close": "Cerrar",
+  "governing": "Esto es una traducción. En caso de discrepancia, prevalece la versión en inglés: {link}.",
+ },
+ "it": {
+  "home": "Home",
+  "support": "Aiuto",
+  "privacy": "Privacy",
+  "terms": "Condizioni",
+  "apps": "Altre app",
+  "soon": "Presto disponibile",
+  "close": "Chiudi",
+  "governing": "Questa è una traduzione. In caso di difformità prevale la versione inglese: {link}.",
+ },
+ "pt": {
+  "home": "Início",
+  "support": "Ajuda",
+  "privacy": "Privacidade",
+  "terms": "Termos",
+  "apps": "Mais apps",
+  "soon": "Em breve",
+  "close": "Fechar",
+  "governing": "Esta é uma tradução. Em caso de divergência, prevalece a versão em inglês: {link}.",
+ },
+ "ja": {
+  "home": "ホーム",
+  "support": "サポート",
+  "privacy": "プライバシー",
+  "terms": "利用規約",
+  "apps": "ほかのアプリ",
+  "soon": "近日公開",
+  "close": "閉じる",
+  "governing": "これは翻訳です。相違がある場合は英語版が優先します：{link}。",
+ },
+ "ko": {
+  "home": "홈",
+  "support": "지원",
+  "privacy": "개인정보",
+  "terms": "이용약관",
+  "apps": "다른 앱",
+  "soon": "출시 예정",
+  "close": "닫기",
+  "governing": "이 문서는 번역본입니다. 내용이 다를 경우 영어판이 우선합니다: {link}.",
+ },
+ "el": {
+  "home": "Αρχική",
+  "support": "Βοήθεια",
+  "privacy": "Απόρρητο",
+  "terms": "Όροι",
+  "apps": "Άλλες εφαρμογές",
+  "soon": "Σύντομα",
+  "close": "Κλείσιμο",
+  "governing": "Αυτή είναι μετάφραση. Σε περίπτωση απόκλισης υπερισχύει η αγγλική έκδοση: {link}.",
+ },
+ "uk": {
+  "home": "Головна",
+  "support": "Допомога",
+  "privacy": "Приватність",
+  "terms": "Умови",
+  "apps": "Інші застосунки",
+  "soon": "Незабаром",
+  "close": "Закрити",
+  "governing": "Це переклад. У разі розбіжностей чинною є англійська версія: {link}.",
+ },
+ "ru": {
+  "home": "Главная",
+  "support": "Помощь",
+  "privacy": "Приватность",
+  "terms": "Условия",
+  "apps": "Другие приложения",
+  "soon": "Скоро",
+  "close": "Закрыть",
+  "governing": "Это перевод. При расхождениях действует английская версия: {link}.",
+ },
+}

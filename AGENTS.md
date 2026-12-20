@@ -54,8 +54,23 @@ The kit's own words (the security notice in `security.py`, "This website" in
 note in `impressum.py`) are checked by lingo like an app's: `l10n/lingo.yml`,
 the pinned copy in `vendor/lingo` (moved by the lingo-bump skill, never edited
 here). Change them through `lingo translate merge`, and run
-`vendor/lingo/bin/lingo check` before publishing. The navigation labels in
-`languages.py` are not a dict literal, so lingo does not read them yet.
+`vendor/lingo/bin/lingo check` before publishing. The menu labels, "Coming
+soon" and the governing-language clause are in `nav.py`, read by
+`languages.py`.
+
+**Every word a page publishes went through lingo, and the build proves it.**
+`check.py` ends with `coverage.py`: it runs `lingo check` for the app's text
+and for the kit's (with the app's own lingo copy), then reads every translated
+page back. A text that is word for word the English page's fails the build
+unless lingo keeps it (the same unit carries it in its source and its
+translation), the termbase keeps it as written (`lingo export`'s `verbatim`:
+proper names, terms decided as their source), the kit put it there as a value
+(the app's name, the copyright line, device labels, the operator's data), or
+the markup says it is another language (`lang="de"`). The fix for a finding is
+never an exception in the kit: translate the text through lingo, or decide it
+as a term in that app's termbase. An app whose lingo copy predates 0b75c34
+cannot export, and skips the page check with a SKIPPED line until its next
+lingo-bump.
 
 ## Where each app keeps its words
 

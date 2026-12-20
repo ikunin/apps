@@ -919,6 +919,93 @@ STYLE = pathlib.Path(assets.STYLESHEET).read_text()
 check("an old browser never sees the views: hidden unless the popover is open",
       ".zoom-view { display: none; }" in STYLE and ".zoom-view:popover-open" in STYLE)
 
+
+# --------------------------------------------- every word went through lingo ---
+from appsite import coverage
+
+
+def _unit(language, text, key="k", surface="s"):
+    return {"surface": surface, "key": key, "language": language, "form": None, "text": text}
+
+
+def _page(language, body):
+    return f'<!DOCTYPE html>\n<html lang="{language}"><head><title>T</title></head><body>{body}</body></html>'
+
+
+check("a text in another language's markup is not this page's text",
+      coverage.texts('<p>Bonjour</p><div lang="de"><p>Hallo</p></div><code>x y z</code>', "fr")
+      == ["Bonjour"])
+KEPT = coverage.kept([_unit("en", "Play <b>Lucky Draw</b> tonight"),
+                      _unit("fr", "Jouez à <b>Lucky Draw</b> ce soir"),
+                      _unit("en", "Support", key="t"), _unit("de", "Support", key="t"),
+                      _unit("pt-BR", "Jogue", key="p"), _unit("en", "Play", key="p")])
+check("lingo's units, as plain text beside their own source, filed by the page's code",
+      KEPT["fr"] == [("Jouez à Lucky Draw ce soir", "Play Lucky Draw tonight")]
+      and KEPT["pt"] == [("Jogue", "Play")])
+ENGLISH = _page("en", "<p>Play the game</p><h3>3. Lucky Draw</h3><p>Lucky Draw</p>"
+                      "<p>a@b.example</p><p>Support — App</p><p>Leftover sentence here</p>")
+FRENCH = _page("fr", "<p>Jouez</p><h3>3. Lucky Draw</h3><p>Lucky Draw</p>"
+                     "<p>a@b.example</p><p>Support — App</p><p>Leftover sentence here</p>")
+check("English left on a translated page is found, and only that",
+      coverage.left_behind(ENGLISH, FRENCH, "fr", KEPT["fr"], {"App"})
+      == ["Support — App", "Leftover sentence here"])
+check("a unit lingo keeps whole is a piece a composed text may be built of",
+      coverage.left_behind(ENGLISH, FRENCH.replace("fr", "de", 1), "de",
+                           KEPT["de"], {"App"}) == ["3. Lucky Draw", "Lucky Draw",
+                                                    "Leftover sentence here"])
+check("a name the termbase keeps as written passes, numbered or not",
+      coverage.left_behind(ENGLISH, FRENCH.replace("fr", "de", 1), "de",
+                           KEPT["de"], {"App", "Lucky Draw"}) == ["Leftover sentence here"])
+check("an allowed value only counts as a whole word",
+      coverage.left_behind(_page("en", "<p>Dear Dora</p>"), _page("fr", "<p>Dear Dora</p>"),
+                           "fr", [], {"D", "Dear"}) == ["Dear Dora"])
+check("a match with some other unit is a coincidence, not a decision",
+      coverage.left_behind(_page("en", "<p>Play Lucky Draw tonight now</p>"),
+                           _page("fr", "<p>Play Lucky Draw tonight now</p>"),
+                           "fr", KEPT["fr"], set()) == ["Play Lucky Draw tonight now"])
+check("the kit's own values are allowed: name, copyright, device labels, operator data",
+      {"App", "©", "Harbor Rush", "iPhone & iPad", "Impressum", "Aufsicht"}
+      <= coverage.verbatim(MAIL_SITE))
+
+
+class _Ran:
+    def __init__(self, returncode=0, stdout="", stderr=""):
+        self.returncode, self.stdout, self.stderr = returncode, stdout, stderr
+
+
+with tempfile.TemporaryDirectory() as app:
+    check("no lingo copy in the app is a problem, not a skip",
+          "lingo-bump" in coverage.check_lingo(app)[0][0])
+    os.makedirs(os.path.join(app, "vendor", "lingo", "bin"))
+    pathlib.Path(app, "vendor", "lingo", "bin", "lingo").write_text("")
+    os.makedirs(os.path.join(app, "l10n"))
+    pathlib.Path(app, "l10n", "lingo.yml").write_text("")
+    good = json.dumps({"units": [_unit("en", "Hi")], "verbatim": {"pt-BR": ["App Store"]}})
+
+    def runs(stdout_for_export, check_code=0):
+        return lambda binary, folder, *args: (
+            _Ran(check_code, "2 error(s)") if args == ("check",) else _Ran(0, stdout_for_export))
+
+    problems, units, terms = coverage.check_lingo(app, run=runs(good))
+    check("lingo runs for the app's text and the kit's, and both are read",
+          problems == [] and len(units) == 2 and terms == {"pt-BR": {"App Store"}})
+    check("a failing lingo check stops the build",
+          any("lingo check failed" in p for p in coverage.check_lingo(app, run=runs(good, 1))[0]))
+    check("a lingo too old to export its terms skips the page check, and is no failure",
+          coverage.check_lingo(app, run=runs(json.dumps({"units": []})))[:2] == ([], None))
+
+FR_IMPRESSUM = impressum.page(MAIL_SITE, "fr")
+check("the Impressum's German says so on every page but the German one",
+      '<div lang="de">' in FR_IMPRESSUM and '<div lang="de">' in impressum.page(MAIL_SITE, "en")
+      and '<div lang="de">' not in impressum.page(MAIL_SITE, "de"))
+check("the governing clause's 'English' is marked English",
+      'hreflang="en" lang="en">English</a>' in "".join(
+          str(b) for b in __import__("appsite.legal", fromlist=["governing"]).governing("fr", "terms.html")))
+check("the nav words are lingo's table, unchanged in what they render",
+      languages.LANGUAGES["de"].nav["support"] == "Hilfe"
+      and languages.LANGUAGES["en"].governing == ""
+      and "{link}" in languages.LANGUAGES["ja"].governing)
+
 print()
 if failures:
     print(f"{len(failures)} failed")

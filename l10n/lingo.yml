@@ -5,6 +5,8 @@ languages: [de, el, es, fr, it, ja, ko, pt-BR, ru, uk]
 no_terms: []
 lock: l10n/lingo.lock.json
 surfaces:
+  # the menu labels on every page, and the governing-language clause on every translated legal page
+  nav:       {adapter: python-dict, path: appsite/nav.py, var: TEXT, files: {pt-BR: pt}, register: informal}
   # the security notice under every support page: talks to the reader
   security:  {adapter: python-dict, path: appsite/security.py, var: TEXT, files: {pt-BR: pt}, register: informal}
   # the Impressum's title and its note for a reader who does not read German (de has none: it reads the page)
