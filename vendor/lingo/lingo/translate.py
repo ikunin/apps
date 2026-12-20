@@ -35,8 +35,9 @@ def _reasons(sources, targets, language, terms, lock, protected, no_terms=gate.N
         reference = _reference(sources, form)
         reasons += [f["message"] for f in gate.translation(target, reference, terms, lock, protected, no_terms)
                     if f["severity"] == "error"]
-    if None not in targets and mechanics.missing_plurals(language, targets):
-        reasons.append(f"plural forms {mechanics.missing_plurals(language, targets)} missing")
+    problem = mechanics.plural_problem(language, sources, targets)
+    if problem:
+        reasons.append(problem)
     return reasons
 
 

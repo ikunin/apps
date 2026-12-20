@@ -41,6 +41,7 @@ class Project:
     absent: dict = field(default_factory=dict)   # language → surface:key globs left empty there on purpose
     quiet: dict = field(default_factory=dict)   # category → surface:key globs: warnings judged right (plural you, homonyms)
     language_registers: dict = field(default_factory=dict)   # language → register, over informal surfaces
+    android: list = field(default_factory=list)   # exports: {from: [surface…], res: dir} or {from: […], json: dir}
 
     def units(self, surfaces=None):
         return [u for name, adapter in self.surfaces.items() if not surfaces or name in surfaces
@@ -78,6 +79,26 @@ def _surface(name, spec, root, locales, source):
     return ADAPTERS[spec["adapter"]](name, root, spec, locales, source)
 
 
+def _android(exports, surfaces, root):
+    """`android:` one export or a list: `from` names surfaces (a later one overrides), and `res` or `json`."""
+    exports = [exports] if isinstance(exports, dict) else list(exports or [])
+    for export in exports:
+        kinds = [k for k in ("res", "json") if k in export]
+        wrong = [s for s in export.get("from", []) if s not in surfaces]
+        inside = os.path.realpath(root) + os.sep
+        targets = [os.path.realpath(os.path.join(root, str(export[k]))) for k in ("res", "json", "kotlin") if k in export]
+        if not targets or not all(t.startswith(inside) for t in targets):
+            raise ConfigError(f"android: {export!r} must write inside the project")
+        if not str(export.get("kotlin", ".kt")).endswith(".kt"):
+            raise ConfigError(f"android: {export!r}: `kotlin` is a .kt file")
+        if "kotlin" in export and ("res" not in export or not export.get("package")):
+            raise ConfigError(f"android: {export!r}: `kotlin` goes with `res` and needs `package` (the app's R package)")
+        if len(kinds) != 1 or not export.get("from") or wrong:
+            raise ConfigError(f"android: {export!r} needs `from` (surfaces of lingo.yml{', not ' + str(wrong) if wrong else ''})"
+                              " and one of `res` or `json`")
+    return exports
+
+
 def load(root, config_path=None):
     """The project at `root`, configured by `config_path` (default `<root>/l10n/lingo.yml`)."""
     root = os.path.abspath(root)
@@ -98,4 +119,5 @@ def load(root, config_path=None):
                    termbase_paths=paths, lock_path=os.path.join(root, data.get("lock", "l10n/lingo.lock.json")),
                    limits=data.get("limits") or {}, aso_fields=data.get("aso_fields", list(ASO_FIELDS)),
                    app=data.get("app"), allowed_words=data.get("allowed_words") or [],
-                   no_terms=data.get("no_terms") or [], quiet=data.get("quiet") or {}, absent=data.get("absent") or {}, regional=data.get("regional") or [], language_registers=_registers(data.get("registers") or {}))
+                   no_terms=data.get("no_terms") or [], quiet=data.get("quiet") or {}, absent=data.get("absent") or {}, regional=data.get("regional") or [], language_registers=_registers(data.get("registers") or {}),
+                   android=_android(data.get("android"), surfaces, root))

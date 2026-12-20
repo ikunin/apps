@@ -15,6 +15,8 @@
   "play_short_description": 80,
   "play_full_description": 4000,
   "play_release_notes": 500,
+  "play_product_title": 55,
+  "play_product_description": 200,
   "letter": 2000
  },
  "LISTING_FIELDS": [

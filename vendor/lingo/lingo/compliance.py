@@ -95,6 +95,13 @@ def _decision(term, language):
     return decided.get(language) or decided.get(base(language))       # fr-CA reads fr's decision
 
 
+def _without(text, words):
+    """`text` with each of `words` blanked: a rejected variant inside another term's word (ko 독 in 구독) is that word."""
+    for word in sorted(words, key=len, reverse=True):
+        text = re.sub(re.escape(word), " ", text, flags=re.IGNORECASE)
+    return text
+
+
 def _decided(term, target, language, others=frozenset()):
     """`others`: words another term the source names allows ("Einkommen" → income beside "Einnahmen" → revenue):
     such a word is that term's, not a rejected variant of this one."""
@@ -105,7 +112,7 @@ def _decided(term, target, language, others=frozenset()):
         return found
     found += [_finding("error", term, f"rejected variant {variant!r} for {term['source']!r}")
              for variant in decision.get("rejected") or []
-             if variant.casefold() not in others and rejected_in(target, variant, language)]
+             if variant.casefold() not in others and rejected_in(_without(target, others), variant, language)]
     status = decision.get("status")
     if status in BINDING and not any(contains(target, word, language) for word in accepted(decision)):
         severity = "error" if status == "approved" else "warning"
@@ -166,6 +173,16 @@ def required(terms, source, language):
             open_terms.append({"id": term["id"], "source": term["source"],
                                "status": decision.get("status") if decision else "undecided"})
     return must, open_terms
+
+
+def verbatim(terms, languages):
+    """{language: [source text]} a translation keeps as written: every proper name, and each term whose binding
+    decision in that language is its source text (a title the owner kept in English)."""
+    names = protected_names(terms)
+    return {language: sorted(set(names) | {t["source"] for t in terms.values()
+                                           if (d := _decision(t, language)) and d.get("status") in BINDING
+                                           and d.get("text") == t["source"]})
+            for language in languages}
 
 
 def protected_names(terms):

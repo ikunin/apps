@@ -72,9 +72,12 @@ def wordless(text):
     return not re.search(r"[^\W\d_]", masked(SPECIFIER.sub(" ", text)))
 
 
+SUBSTITUTION = re.compile(r"%(?:\d+\$)?#@[A-Za-z_][A-Za-z0-9_]*@")   # %1$#@cargo@: a stringsdict/xcstrings variable
+
+
 def masked(text):
-    """`text` with its named placeholders blanked: a placeholder is code, never a word."""
-    return PLACEHOLDER.sub(" ", text)
+    """`text` with its named placeholders and substitution variables blanked: they are code, never words."""
+    return PLACEHOLDER.sub(" ", SUBSTITUTION.sub(" ", text))
 
 
 def placeholders(text):
@@ -114,6 +117,16 @@ def register_strays(language, text, register):
 def missing_plurals(language, forms):
     """Plural categories `language` needs that a plural variation lacks."""
     return sorted(plural_forms(language) - set(forms))
+
+
+def plural_problem(language, source_forms, forms):
+    """What is wrong with a translation's plural shape (None: fine). `source_forms`/`forms`: the source's and the
+    translation's forms ({None} for a plain string). A plural lacks a category its language needs; a plain string
+    where the source counts shows "1 дней" on iOS and is dropped by Android beside the source's <plurals>."""
+    if None in forms and None not in source_forms and plural_forms(language) != {"other"}:   # ja/ko: one form either way
+        return f"a plain string where the source counts: plural forms {sorted(plural_forms(language))} needed"
+    gaps = missing_plurals(language, forms) if None not in forms else []
+    return f"plural forms {gaps} missing" if gaps else None
 
 
 UNTRANSLATED = "left in the source language"

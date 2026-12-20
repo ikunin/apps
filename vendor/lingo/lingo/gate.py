@@ -56,11 +56,11 @@ def missing(index, languages):
 def plurals(index, languages):
     found = []
     for (surface, key, language), forms in index.forms.items():
-        if language in languages and None not in forms:
-            gaps = mechanics.missing_plurals(language, forms)
-            unit = index.any_source(surface, key)
-            if gaps and unit:
-                found.append(finding("error", "mechanics", unit, f"plural forms {gaps} missing", language))
+        unit = index.any_source(surface, key)
+        if language in languages and unit:
+            problem = mechanics.plural_problem(language, index.forms[(surface, key, unit.language)], forms)
+            if problem:
+                found.append(finding("error", "mechanics", unit, problem, language))
     return found
 
 
