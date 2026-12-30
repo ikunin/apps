@@ -1,0 +1,34 @@
+{
+  "accent": "#f0a81f",
+  "icon": "img/icon-512.png",
+  "icon_size": 512,
+  "name": "SledMagic",
+  "operator": {
+    "city": "Berlin",
+    "country": "Deutschland",
+    "email": "support.kunin@gmail.com",
+    "name": "Igor Kunin",
+    "phone": "+49 30 56007689",
+    "postcode": "10587",
+    "street": "Fraunhoferstr. 23A",
+    "vat": "DE465106803"
+  },
+  "palette": {
+    "accent": "#f0a81f",
+    "accent-ink": "#1f2943",
+    "bg": "#1f2943",
+    "bg-2": "#26314f",
+    "cyan": "#a8d8ee",
+    "dim": "#a9b5d1",
+    "ink": "#faf5ea",
+    "ink-2": "#d3dbee",
+    "line": "#4a5b8a",
+    "line-soft": "#3b4a75",
+    "pink": "#ff9a82",
+    "surface": "#2f3c61",
+    "surface-2": "#384873",
+    "violet": "#9db8f0"
+  },
+  "slogan": "Relaxing winter rides downhill",
+  "store": ""
+}
